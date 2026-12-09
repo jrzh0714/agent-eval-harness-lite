@@ -4,7 +4,7 @@ B1 Lite is an offline-first starter kit for teams evaluating a single-turn custo
 
 ## Quickstart
 
-Unzip the local release and open a terminal in its `agent-eval-harness` folder. For a fresh clone of an existing local checkout, run `git clone --no-local /path/to/checkout agent-eval-harness` from another directory and open the clone. Run the following from either source tree.
+Unzip the local release and open a terminal in its `agent-eval-harness` folder. For a fresh clone of an existing local checkout, run `git -c core.autocrlf=false clone --no-hardlinks /path/to/checkout agent-eval-harness` from another directory and open the clone. Run the following from either source tree.
 
 ~~~text
 python --version
