@@ -1,0 +1,88 @@
+name: Lite evaluation harness
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.11', '3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        shell: bash
+        run: |
+          if python -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('pytest') is None)"; then
+            python -m pytest tests/ -q
+          else
+            python -m unittest discover -s tests -v
+          fi
+      - name: Verify clean install
+        run: python scripts/verify_clean_install.py
+
+  eval-gate:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify passing and failing thresholds
+        shell: bash
+        run: |
+          python -m eval run --dataset data/lite.jsonl --agent stub-pass --judge none --output results/trace.jsonl --threshold 1.0
+          mixed_status=0
+          python -m eval run --dataset data/lite.jsonl --agent stub-mixed --judge none --output results/trace-mixed.jsonl --threshold 1.0 || mixed_status=$?
+          if [ "$mixed_status" -ne 1 ]; then
+            printf 'Expected stub-mixed to exit 1, got %s\n' "$mixed_status" >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite-eval-trace
+          path: results/trace.jsonl
+          retention-days: 7
+          if-no-files-found: error
+
+  security:
+    needs: eval-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan source for secrets
+        # The fictional card fixture 4532 0151 2345 6789 is allowlisted in the test.
+        run: python -m unittest tests.test_loader.SecurityTests -v
+      - name: Validate workflow YAML
+        run: |
+          python -m pip install PyYAML
+          python -c "import pathlib, yaml; p = pathlib.Path('.github/workflows/eval.yml'); d = yaml.safe_load(p.read_text(encoding='utf-8')); assert set(d['jobs']) == {'test', 'eval-gate', 'security'}"
+      - name: Audit declared runtime dependencies
+        shell: bash
+        run: |
+          if command -v pip-audit >/dev/null 2>&1; then
+            pip-audit --disable-pip --no-deps --requirement requirements.txt
+          else
+            echo 'pip-audit not available — zero runtime dependencies declared, nothing to audit'
+          fi

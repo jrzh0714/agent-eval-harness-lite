@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b1-agent-eval-harness"
+version = "0.1.0"
+description = "Offline-first agent evaluation harness"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "PyYAML>=6"]
+
+[project.scripts]
+eval = "eval.cli:main"
+
+[tool.setuptools]
+packages = ["eval", "eval.data"]
+
+[tool.setuptools.package-dir]
+"eval.data" = "data"
+
+[tool.setuptools.package-data]
+"eval.data" = ["*.json", "*.jsonl"]
