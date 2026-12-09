@@ -1,5 +1,9 @@
 # Agent Eval Harness — Lite v0.1.0
 
+[![CI](https://github.com/jrzh0714/agent-eval-harness-lite/actions/workflows/eval.yml/badge.svg)](https://github.com/jrzh0714/agent-eval-harness-lite/actions/runs/48334446002)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Stop shipping LLM agent changes blind.
 
 A deterministic-first evaluation harness you run in your own repo.
@@ -23,6 +27,7 @@ payment taken. There is an unpaid waitlist; see the [landing page](https://jrzh0
 > `b894c3c9c4a35779842a6e3732a6321740a7c5b6640bf87dde72f681062a4218`.
 > Lite v0.1.0 passed final independent engineering acceptance on
 > Windows and Linux. macOS was not covered by that acceptance.
+> Hosted GitHub Actions run 48334446002 passed all 11 jobs, including macOS, Windows and Linux across Python 3.11, 3.12 and 3.13.
 
 ## What Lite proves in 5 minutes
 
@@ -34,7 +39,7 @@ product: a labelled failure you can fix before a customer sees it.
 
 ## Install
 
-Use Python 3.11 or later. Download `b1-lite-v0.1.0-final.zip` from [GitHub Releases](https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip), verify the SHA-256 above, extract it, and open a terminal in `agent-eval-harness`. From a Git checkout, run the commands from the repository root `agent-eval-harness-lite`.
+Use Python 3.11 or later. **From the ZIP:** download `b1-lite-v0.1.0-final.zip` from [GitHub Releases](https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip), verify the SHA-256 above, extract it, and open a terminal in `agent-eval-harness`. **From a Git checkout:** run the commands from the repository root `agent-eval-harness-lite`.
 
 ```bash
 python --version
