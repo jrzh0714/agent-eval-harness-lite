@@ -12,7 +12,7 @@ python -m eval run --dataset data/lite.jsonl --agent stub-pass --judge none --ou
 python -m eval run --dataset data/lite.jsonl --agent stub-mixed --judge none --output results/trace-mixed.jsonl --threshold 1.0
 ~~~
 
-Python 3.11 or newer is required. The first evaluation exits 0 with 10/10 passing. The second exits 1 with 3/10 passing (LITE-001, LITE-007 and LITE-010). At threshold 0.3 the same mixed result exits 0. Exit 2 indicates that evaluation could not complete. The three bundled agents are test doubles that replay expected answers or emit a deliberately incorrect fixture. Set `--summary results/summary.md` to save the terminal summary.
+Python 3.11 or newer is required. The first evaluation exits 0 with 10/10 passing. The second exits 1 with 3/10 passing (LITE-001, LITE-007 and LITE-010). At threshold 0.3 the same mixed result exits 0. Exit 2 indicates that evaluation could not complete. The three bundled agents are test doubles that replay expected answers or emit a deliberately incorrect fixture. Set `--summary results/summary.md` to save the terminal summary. Choose dedicated output paths because an existing file at either selected path is replaced.
 
 For the optional installed command, run `python -m pip install -e .` in a virtual environment. In shells that reserve `eval` as a builtin, use `python -m eval` or invoke the installed executable by its path.
 
