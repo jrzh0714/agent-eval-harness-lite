@@ -41,7 +41,11 @@ Select `--judge openai` or `--judge anthropic` to send the redacted prompt, poli
 
 ## Licence
 
-The MIT licence in [LICENSE](LICENSE) applies to the harness code, including the scripts, adapter example, and regression test code. The Lite cases, rubric text and original fixture text are data material under a separate owner review. The release candidate includes a [proposed dataset licence](DATASET-LICENSE.md) for that decision. The fictional dataset was AI-generated and awaits human owner verification.
+The MIT licence applies to the harness source code, scripts, adapter examples and regression test code. [Source code licence](LICENSE)
+
+The Lite dataset, rubric text and original paraphrase and counterexample text are licensed under CC BY 4.0 with attribution to Jiarui Zheng. Commercial redistribution and adaptation are permitted under the licence terms. [Dataset licence](DATASET-LICENSE.md)
+
+The fictional dataset is AI-generated original material. Jiarui Zheng completed T-04 owner verification of all ten canonical cases on December 8, 2026, including the documented LITE-006 limitation. The review covers the supplied cases and their documented checks.
 
 ## Coverage and privacy
 

@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Offline-first agent evaluation harness"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "DATASET-LICENSE.md"]
 
 [project.optional-dependencies]

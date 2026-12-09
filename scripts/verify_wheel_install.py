@@ -34,6 +34,10 @@ def verify_wheel(wheel):
     with ZipFile(wheel) as archive:
         metadata_path, = [name for name in archive.namelist() if name.endswith(".dist-info/METADATA")]
         metadata = message_from_bytes(archive.read(metadata_path))
+        if metadata.get("License-Expression") != "MIT AND CC-BY-4.0":
+            raise RuntimeError("wheel licence expression differs from the approved distribution terms")
+        if set(metadata.get_all("License-File", [])) != {"LICENSE", "DATASET-LICENSE.md"}:
+            raise RuntimeError("wheel metadata must identify both licence notices")
         dependencies = metadata.get_all("Requires-Dist", [])
         if any('extra == "dev"' not in dep for dep in dependencies):
             raise RuntimeError("wheel declares a runtime dependency")

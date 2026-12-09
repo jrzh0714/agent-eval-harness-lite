@@ -1,3 +1,5 @@
+LICENSE -text
+DATASET-LICENSE.md -text
 data/lite.jsonl -text
 data/rubrics.json -text
 tests/fixtures/*.jsonl -text
