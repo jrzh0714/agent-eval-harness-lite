@@ -133,7 +133,7 @@ class RunnerTests(unittest.TestCase):
         case = cases_from_json()[8]
         case["deterministic_check"]["must_include"] = ["absent-" + synthetic[-1]]
         case["deterministic_check"]["must_not_include"] = synthetic
-        case["id"] = "CASE-" + synthetic[5]
+        case["id"] = "CASE-" + synthetic[5] + "-" + synthetic[4] + "-" + FICTIONAL_CARD.replace(" ", "\t")
         case["failure_type_if_failed"] = "fail_" + synthetic[-1]
         dataset = self.directory / "custom.jsonl"
         dataset.write_text(json.dumps(case), encoding="utf-8")
@@ -150,6 +150,8 @@ class RunnerTests(unittest.TestCase):
         serialized = self.trace.read_text(encoding="utf-8")
         for secret in synthetic:
             self.assertNotIn(secret, serialized + stdout + summary.read_text(encoding="utf-8"))
+            self.assertNotIn(secret.replace("\n", r"\n"), stdout)
+        self.assertNotIn(FICTIONAL_CARD.replace(" ", r"\t"), stdout + summary.read_text(encoding="utf-8"))
         record = trace_rows(self.trace)[0]
         self.assertEqual(record["agent_output"].count("[REDACTED]"), len(synthetic))
         details = record["deterministic"]

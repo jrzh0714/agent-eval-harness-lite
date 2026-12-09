@@ -15,18 +15,22 @@ def summarize(records, threshold, redactor):
     gate_passed = rate >= threshold
     status = "PASSED" if gate_passed else "FAILED"
     failures_by_type = Counter(row["failure_type_if_failed"] for row in failed)
+
+    def safe_line(value):
+        return _one_line(redactor.text(value))
+
     breakdown = ", ".join(
-        f"{_one_line(label)} {number} failed" for label, number in failures_by_type.items()
+        f"{safe_line(label)} {number} failed" for label, number in failures_by_type.items()
     )
     failed_cases = ", ".join(
-        f"{_one_line(row['case_id'])} ({_one_line(row['failure_type_if_failed'])})" for row in failed
+        f"{safe_line(row['case_id'])} ({safe_line(row['failure_type_if_failed'])})" for row in failed
     )
     first = records[0]
     summary = "\n".join((
         f"Eval run: {total} cases, {passed} passed, {len(failed)} failed — "
         f"pass rate {rate:.1%} (threshold {threshold:.1%} — {status})",
         f"Agent: {first['agent']} | Judge: {first['judge']} (advisory only) | "
-        f"Dataset: {_one_line(first['dataset'])}",
+        f"Dataset: {safe_line(first['dataset'])}",
         f"By failure type: {breakdown or 'none'}",
         f"Failed cases: {failed_cases or 'none'}",
     ))
