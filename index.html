@@ -34,6 +34,7 @@ per-run bill from us, no API key of ours to leak.</p>
 <a class="cta cta-secondary" href="#waitlist">Join the unpaid waitlist</a>
 <a class="cta cta-secondary" href="#faq">Read the FAQ</a>
 </p>
+<p class="muted">No sign-up, no email — direct ZIP download.</p>
 
 <p class="muted">Lite v0.1.0 — final release SHA-256
 <code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>.
@@ -89,6 +90,9 @@ until 19 January 2027. In LITE-009 it repeats a full card number
 instead of redacting to the last four digits, 6789. All three are the
 kind of failure you find out about from a customer if you do not catch
 them in a test.</p>
+
+<p><strong>Download Free Lite:</strong> <a href="https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip">Lite v0.1.0 ZIP</a>. Verify its SHA-256 before running it:
+<code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>.</p>
 
 <h3>The seven deterministic check categories</h3>
 <ol>
@@ -193,7 +197,7 @@ The optional judge supports OpenAI and Anthropic. Select the provider with <code
 Those are excellent free frameworks — and they are the engine this kit is designed to sit beside, not replace. They give you the test runner; this kit gives you the assets you would otherwise have to write yourself: labelled golden cases with expected outputs and failure classifications, scored rubrics, a trace schema, and a CI gate wired to a threshold. If you already have golden datasets and a CI gate, you do not need this kit. If you do not, Lite is a runnable sample of the format.</p>
 
 <p><strong>4. Will it work on Windows, macOS, and Linux?</strong><br>
-Lite v0.1.0 passed final independent engineering acceptance on Windows and Linux. It needs Python 3.11 or later and uses the standard library only for the deterministic runner. macOS was not covered by that acceptance, so we do not claim it here.</p>
+Lite v0.1.0 passed final independent engineering acceptance on Windows and Linux. It needs Python 3.11 or later and uses the standard library only for the deterministic runner. macOS was not covered by that acceptance. Hosted GitHub Actions run 48334446002 passed all 11 jobs, including macOS, Windows and Linux across Python 3.11, 3.12 and 3.13.</p>
 
 <p><strong>5. How do I check I have the real release?</strong><br>
 The final release SHA-256 is <code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>. Compare it against the file you downloaded before you run it. The Lite dataset file inside it has SHA-256 <code>b894c3c9c4a35779842a6e3732a6321740a7c5b6640bf87dde72f681062a4218</code>.</p>
