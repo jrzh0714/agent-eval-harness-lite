@@ -1,0 +1,3 @@
+include requirements.txt
+include tests/fixtures/paraphrases.jsonl
+include tests/fixtures/counterexamples.jsonl

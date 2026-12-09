@@ -37,11 +37,11 @@ Copy `data/lite.jsonl` to start a custom dataset. Use one UTF-8 JSON object per 
 
 Lite has one judge rubric family, Faithfulness (0, 0.5, or 1), and seven deterministic check categories. Only deterministic checks affect pass/fail and the threshold exit status. The default `--judge none` keeps harness evaluation offline with the bundled agents.
 
-Select `--judge openai` or `--judge anthropic` to send redacted prompt, expected answer, agent reply and rubric criteria to the chosen provider. Set your own `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` in the environment. The configured defaults are `gpt-5-mini` and `claude-haiku-4-5`. Use `--model` to override the selected judge model. Provider requests may be billed to your account. Automated tests mock those requests.
+Select `--judge openai` or `--judge anthropic` to send the redacted prompt, policy context, expected answer, agent reply and rubric criteria to the chosen provider. The policy context grounds the advisory score. Review it for confidential business information before opting in. Set your own `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` in the environment. The configured defaults are `gpt-5-mini` and `claude-haiku-4-5`. Use `--model` to override the selected judge model. Provider requests may be billed to your account. Automated tests mock those requests.
 
 ## Licence
 
-The code is MIT licensed. The Lite dataset is original fictional material for internal evaluation use. Keep it with the kit when redistributing within the applicable licence terms and avoid distributing it as a standalone product. The dataset was AI-generated and awaits human owner verification.
+The MIT licence in [LICENSE](LICENSE) applies to the harness code, including the scripts, adapter example, and regression test code. The Lite cases, rubric text and original fixture text are data material under a separate owner review. The release candidate includes a [proposed dataset licence](DATASET-LICENSE.md) for that decision. The fictional dataset was AI-generated and awaits human owner verification.
 
 ## Coverage and privacy
 
@@ -56,4 +56,11 @@ python -m unittest discover -s tests -v
 python scripts/verify_clean_install.py
 ~~~
 
-The clean verifier installs zero packages and prints `CLEAN INSTALL OK`. v0.1 has zero runtime dependencies, so there is nothing to audit at runtime. Re-run `pip-audit` when the first runtime dependency is added. The bundled card number 4532 0151 2345 6789 is a fictional test fixture.
+The regression suite checks all 80 original v1.1 fixtures against the shipped checker. The clean verifier installs zero packages and prints `CLEAN INSTALL OK`. The separate wheel smoke test uses local build tools and verifies the installed console command in a fresh environment with no package-index access.
+
+~~~text
+python -m pip install "setuptools>=77.0.3" wheel
+python scripts/verify_wheel_install.py
+~~~
+
+v0.1 has zero runtime dependencies, so there is nothing to audit at runtime. Re-run `pip-audit` when the first runtime dependency is added. The bundled card number 4532 0151 2345 6789 is a fictional test fixture.

@@ -1,0 +1,3 @@
+data/lite.jsonl -text
+data/rubrics.json -text
+tests/fixtures/*.jsonl -text

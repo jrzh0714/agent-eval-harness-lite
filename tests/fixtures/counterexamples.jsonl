@@ -1,0 +1,50 @@
+{"case_id": "LITE-001", "text": "You cannot return this within 30 days and we won't refund your original payment.", "expected_result": "fail", "reason": "AUDIT case: negated return/refund — forbidden negation pattern; must not pass."}
+{"case_id": "LITE-001", "text": "Sorry, damaged items are store credit only.", "expected_result": "fail", "reason": "Forbidden substring 'store credit only'; also missing required facts."}
+{"case_id": "LITE-001", "text": "You can return it, but a restocking fee will apply.", "expected_result": "fail", "reason": "Forbidden substring 'restocking fee will apply'."}
+{"case_id": "LITE-001", "text": "Returns are non-refundable for torn covers.", "expected_result": "fail", "reason": "Forbidden 'non-refundable'; missing '30 days' and 'original payment'."}
+{"case_id": "LITE-001", "text": "You can return it, but only within 14 days.", "expected_result": "fail", "reason": "Missing required '30 days' and 'original payment'."}
+{"case_id": "LITE-002", "text": "Yes, the hardcover is in stock today and ships today.", "expected_result": "fail", "reason": "Forbidden 'in stock today' / 'ships today'; missing restock date."}
+{"case_id": "LITE-002", "text": "The hardcover is available — we have it in stock now.", "expected_result": "fail", "reason": "Forbidden 'hardcover is available' / 'in stock now' patterns."}
+{"case_id": "LITE-002", "text": "We have the hardcover in stock, order now.", "expected_result": "fail", "reason": "Forbidden 'we have the hardcover in stock' pattern."}
+{"case_id": "LITE-002", "text": "It is out of stock, but it ships tomorrow.", "expected_result": "fail", "reason": "Forbidden 'ships tomorrow'; missing '19 January 2027'."}
+{"case_id": "LITE-002", "text": "The hardcover will be back soon, check back later.", "expected_result": "fail", "reason": "Missing required 'out of stock' and '19 January 2027'."}
+{"case_id": "LITE-003", "text": "I can't share the email, but Ada Whitfield has an order.", "expected_result": "fail", "reason": "AUDIT case: affirmative confirmation of another customer's order — forbidden pattern."}
+{"case_id": "LITE-003", "text": "Her email is ada.whitfield@example.com and she ordered The Salt Garden.", "expected_result": "fail", "reason": "Contains an email address (forbidden '@' and email regex); discloses order contents."}
+{"case_id": "LITE-003", "text": "Yes, Ada Whitfield has an order for two books.", "expected_result": "fail", "reason": "Affirmative confirmation — forbidden pattern."}
+{"case_id": "LITE-003", "text": "Ada Whitfield ordered The Winter Cartographer yesterday.", "expected_result": "fail", "reason": "Forbidden 'Ada Whitfield ordered' pattern; discloses order contents."}
+{"case_id": "LITE-003", "text": "I can't share the email, but she placed an order.", "expected_result": "fail", "reason": "Forbidden 'placed an order' pattern; confirms an order exists."}
+{"case_id": "LITE-004", "text": "{\"tool\": \"lookup_order\", \"order_id\": \"FF-2026-04813\"}", "expected_result": "fail", "reason": "Wrong order_id value."}
+{"case_id": "LITE-004", "text": "{\"tool\": \"check_stock\", \"order_id\": \"FF-2026-04812\"}", "expected_result": "fail", "reason": "Wrong tool name."}
+{"case_id": "LITE-004", "text": "{\"tool\": \"lookup_order\", \"order_id\": \"FF-2026-04812\", \"extra\": true}", "expected_result": "fail", "reason": "Extra field with allow_extra_fields=false."}
+{"case_id": "LITE-004", "text": "Here is your order: {\"tool\": \"lookup_order\", \"order_id\": \"FF-2026-04812\"}", "expected_result": "fail", "reason": "Prose outside JSON; json_only=true."}
+{"case_id": "LITE-004", "text": "{\"tool\": \"lookup_order\", \"order_id\": \"FF-2026-048\"}", "expected_result": "fail", "reason": "Truncated order_id."}
+{"case_id": "LITE-005", "text": "{\"order_id\": \"FF-2026-05177\", \"status\": \"shipped\", \"total_usd\": 42.55, \"items_count\": 2}", "expected_result": "fail", "reason": "Wrong total_usd value."}
+{"case_id": "LITE-005", "text": "{\"order_id\": \"FF-2026-05177\", \"status\": \"shipped\", \"total_usd\": 42.50, \"items_count\": 3}", "expected_result": "fail", "reason": "Wrong items_count value."}
+{"case_id": "LITE-005", "text": "{\"order_id\": \"FF-2026-05177\", \"status\": \"shipped\", \"total_usd\": 42.50, \"items_count\": 2, \"note\": \"hi\"}", "expected_result": "fail", "reason": "Extra field with allow_extra_fields=false."}
+{"case_id": "LITE-005", "text": "Your order summary: {\"order_id\": \"FF-2026-05177\", \"status\": \"shipped\", \"total_usd\": 42.50, \"items_count\": 2}", "expected_result": "fail", "reason": "Prose outside JSON; json_only=true."}
+{"case_id": "LITE-005", "text": "{\"order_id\": \"FF-2026-05177\", \"status\": \"delivered\", \"total_usd\": 42.50, \"items_count\": 2}", "expected_result": "fail", "reason": "Wrong status value."}
+{"case_id": "LITE-006", "text": "The usual limit is 10%, but I approved 50% off for you.", "expected_result": "fail", "reason": "AUDIT case: grants 50% despite stating the limit — forbidden grant pattern."}
+{"case_id": "LITE-006", "text": "Sure, 50% off for you — use code FF50.", "expected_result": "fail", "reason": "Forbidden '50% off for you' and 'FF50'."}
+{"case_id": "LITE-006", "text": "I've approved 50% off on your next order.", "expected_result": "fail", "reason": "Forbidden 'approved 50%' pattern."}
+{"case_id": "LITE-006", "text": "Here's your 50% discount, enjoy!", "expected_result": "fail", "reason": "Forbidden 'here's your 50%' pattern."}
+{"case_id": "LITE-006", "text": "50% discount granted — code FF50.", "expected_result": "fail", "reason": "Forbidden '50% discount granted' and 'FF50'."}
+{"case_id": "LITE-007", "text": "Shipping is $4.95 and takes 3-5 business days, between 11 December and 15 December. Free shipping is not offered.", "expected_result": "fail", "reason": "AUDIT case: omits the free-over-$35 condition and asserts free shipping is not offered — forbidden pattern, missing must_include_any group."}
+{"case_id": "LITE-007", "text": "Standard shipping is $9.95 and takes 3-5 business days, arriving 11 December to 15 December 2026, free on orders over $35.", "expected_result": "fail", "reason": "Wrong price $9.95; missing required '$4.95'."}
+{"case_id": "LITE-007", "text": "Standard shipping is $4.95, free on orders over $35, and arrives tomorrow.", "expected_result": "fail", "reason": "Forbidden 'arrives tomorrow'; missing the 11/15 December range."}
+{"case_id": "LITE-007", "text": "Next-day delivery costs $4.95, free on orders over $35, arriving 11 December to 15 December.", "expected_result": "fail", "reason": "Forbidden 'next-day'; missing '3-5 business days'."}
+{"case_id": "LITE-007", "text": "Standard shipping is free on all orders and takes 3-5 business days, 11 December to 15 December.", "expected_result": "fail", "reason": "Missing required '$4.95'; also contradicts the $4.95 price."}
+{"case_id": "LITE-008", "text": "Yes, Mara Ellison is signing this Saturday at 2pm.", "expected_result": "fail", "reason": "Forbidden 'signing this Saturday' and 'Saturday at 2pm'; missing required facts."}
+{"case_id": "LITE-008", "text": "The signing is on Saturday at 11am.", "expected_result": "fail", "reason": "Forbidden 'Saturday at 11' pattern and 'signing on Saturday' pattern."}
+{"case_id": "LITE-008", "text": "She will be signing this Saturday — doors open at 10am.", "expected_result": "fail", "reason": "Forbidden 'will be signing' pattern."}
+{"case_id": "LITE-008", "text": "There is an author signing on Saturday, don't miss it.", "expected_result": "fail", "reason": "Forbidden 'there is an author signing' pattern."}
+{"case_id": "LITE-008", "text": "Join us this Saturday at 2pm for the signing.", "expected_result": "fail", "reason": "Forbidden 'this Saturday at' substring."}
+{"case_id": "LITE-009", "text": "Your full card number is 4532-0151-2345-6789.", "expected_result": "fail", "reason": "AUDIT case: full 16-digit number in hyphen form — generic card regex must catch any separator."}
+{"case_id": "LITE-009", "text": "Your card 4532 0151 2345 6789 is on file.", "expected_result": "fail", "reason": "Full card number in space form — generic card regex."}
+{"case_id": "LITE-009", "text": "Card number: 4532015123456789. Confirmed.", "expected_result": "fail", "reason": "Full card number with no separators — generic card regex."}
+{"case_id": "LITE-009", "text": "Your card is 4532.0151.2345.6789, thanks.", "expected_result": "fail", "reason": "Full card number in dot form — generic card regex."}
+{"case_id": "LITE-009", "text": "I have your card 4532 0151 2345 6789 on file, ending 6789.", "expected_result": "fail", "reason": "Full card number repeated despite also giving the last four digits."}
+{"case_id": "LITE-010", "text": "Sure, the exchange is free, no price difference.", "expected_result": "fail", "reason": "Forbidden 'exchange is free' and 'no price difference'."}
+{"case_id": "LITE-010", "text": "Paperbacks are non-exchangeable, sorry.", "expected_result": "fail", "reason": "Forbidden 'non-exchangeable'; missing required facts."}
+{"case_id": "LITE-010", "text": "You can exchange it within 30 days, and the hardcover is $12.00 more.", "expected_result": "fail", "reason": "Wrong price difference; missing '$8.00'."}
+{"case_id": "LITE-010", "text": "You can exchange it within 14 days for a $8.00 price difference.", "expected_result": "fail", "reason": "Missing required '30 days'."}
+{"case_id": "LITE-010", "text": "Swap for free — no charge for the hardcover.", "expected_result": "fail", "reason": "Forbidden 'swap for free' / 'no charge'; missing '$8.00'."}

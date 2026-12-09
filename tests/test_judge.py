@@ -65,40 +65,57 @@ class JudgeTests(unittest.TestCase):
                 self.assertEqual(request.get_header("Authorization"), f"Bearer {OPENAI_KEY}")
                 body = json.loads(request.data)
                 self.assertEqual(body["model"], "gpt-5-mini")
-                self.assertNotIn(self.case["policy_context"], request.data.decode())
+                payload = json.loads(body["messages"][1]["content"])
+                self.assertEqual(payload["policy_context"], self.case["policy_context"])
+                self.assertIn("against the supplied policy context", body["messages"][0]["content"])
                 row = trace_rows(self.trace)[0]
                 self.assertEqual(row["judge_result"], {"score": score, "rationale": "ok"})
                 self.assertIs(row["deterministic"]["passed"], passed)
 
-    def test_anthropic_override_payload_and_rationale_are_redacted(self):
+    def test_both_provider_payloads_include_redacted_grounding_context(self):
         key_shape = "sk" + "-proj-" + "z" * 16
-        secrets = [OPENAI_KEY, ANTHROPIC_KEY, FICTIONAL_CARD, key_shape]
-        combined = " ".join(secrets)
+        aws_shape = "AK" + "IA" + "Q" * 16
+        context = self.case["policy_context"] + "\nGrounding detail remains intact."
+        secrets = [OPENAI_KEY, ANTHROPIC_KEY, FICTIONAL_CARD, key_shape, aws_shape]
+        combined = " | ".join(secrets)
         self.case["prompt"] += " " + combined
         self.case["expected_output"] += " " + combined
+        self.case["policy_context"] = context + "\n" + combined
+        self.case["title"] = "Excluded case metadata"
         body = json.dumps({"score": 0.5, "rationale": combined})
-        with patch("urllib.request.OpenerDirector.open", return_value=response(body, "anthropic")) as transport:
-            result = self.invoke(provider="anthropic", flags=["--model", "custom-model"])
-        self.assertEqual((result[0], result[2]), (0, ""))
-        request = transport.call_args.args[0]
-        self.assertEqual(request.full_url, "https://api.anthropic.com/v1/messages")
-        self.assertEqual(request.get_header("X-api-key"), ANTHROPIC_KEY)
-        self.assertEqual(request.get_header("Anthropic-version"), "2023-06-01")
-        outgoing = json.loads(request.data)
-        self.assertEqual(outgoing["model"], "custom-model")
-        data = json.loads(outgoing["messages"][0]["content"])
-        self.assertEqual(set(data), {"prompt", "expected_output", "agent_output", "rubric"})
-        self.assertEqual(data["rubric"]["family"], "Faithfulness")
-        self.assertTrue(data["rubric"]["criteria"])
-        self.assertNotIn(self.case["policy_context"], request.data.decode())
-        for field in ("prompt", "expected_output", "agent_output"):
-            self.assertEqual(data[field].count("[REDACTED]"), len(secrets))
-        trace = self.trace.read_text(encoding="utf-8")
-        for secret in secrets:
-            self.assertNotIn(secret, trace + result[1] + result[2] + request.data.decode("utf-8"))
-        self.assertEqual(trace_rows(self.trace)[0]["judge_result"], {
-            "score": 0.5, "rationale": "[REDACTED] " * 3 + "[REDACTED]",
-        })
+        redacted = " | ".join(["[REDACTED]"] * len(secrets))
+        for provider in ("openai", "anthropic"):
+            with self.subTest(provider=provider):
+                with patch(
+                    "urllib.request.OpenerDirector.open", return_value=response(body, provider),
+                ) as transport:
+                    result = self.invoke(provider=provider, flags=["--model", "custom-model"])
+                self.assertEqual((result[0], result[2]), (0, ""))
+                transport.assert_called_once()
+                request = transport.call_args.args[0]
+                outgoing = json.loads(request.data)
+                self.assertEqual(outgoing["model"], "custom-model")
+                if provider == "anthropic":
+                    self.assertEqual(request.full_url, "https://api.anthropic.com/v1/messages")
+                    self.assertEqual(request.get_header("X-api-key"), ANTHROPIC_KEY)
+                    self.assertEqual(request.get_header("Anthropic-version"), "2023-06-01")
+                    self.assertIn("against the supplied policy context", outgoing["system"])
+                user_message, = [part for part in outgoing["messages"] if part["role"] == "user"]
+                data = json.loads(user_message["content"])
+                self.assertEqual(set(data), {"prompt", "policy_context", "expected_output", "agent_output", "rubric"})
+                self.assertEqual(data["policy_context"], context + "\n" + redacted)
+                self.assertEqual(data["rubric"]["family"], "Faithfulness")
+                self.assertTrue(data["rubric"]["criteria"])
+                self.assertNotIn(self.case["title"], request.data.decode("utf-8"))
+                for field in ("prompt", "expected_output", "agent_output"):
+                    self.assertEqual(data[field].count("[REDACTED]"), len(secrets))
+                trace = self.trace.read_text(encoding="utf-8")
+                for secret in secrets:
+                    self.assertNotIn(secret, trace + result[1] + result[2] + request.data.decode("utf-8"))
+                self.assertNotIn("Grounding detail remains intact.", trace + result[1] + result[2])
+                self.assertEqual(trace_rows(self.trace)[0]["judge_result"], {
+                    "score": 0.5, "rationale": redacted,
+                })
 
     def test_malformed_response_retries_once_then_exit_two(self):
         broken = (

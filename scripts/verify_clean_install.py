@@ -11,7 +11,21 @@ import tomllib
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = (".gitignore", "LICENSE", "README.md", "pyproject.toml", "requirements.txt")
+ROOT_FILES = (
+    ".gitattributes", ".gitignore", "DATASET-LICENSE.md", "LICENSE", "MANIFEST.in",
+    "README.md", "pyproject.toml", "requirements.txt",
+)
+
+
+def copy_source(destination):
+    destination.mkdir()
+    for filename in ROOT_FILES:
+        shutil.copyfile(ROOT / filename, destination / filename)
+    for component in (".github", "data", "eval", "examples", "scripts", "tests"):
+        shutil.copytree(
+            ROOT / component, destination / component,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
+        )
 
 
 def verify():
@@ -23,14 +37,7 @@ def verify():
         raise RuntimeError("pyproject.toml declares a runtime dependency")
     with TemporaryDirectory(prefix="b1-clean-") as directory:
         destination = Path(directory) / "clone"
-        destination.mkdir()
-        for filename in ROOT_FILES:
-            shutil.copyfile(ROOT / filename, destination / filename)
-        for component in (".github", "data", "eval", "examples", "scripts", "tests"):
-            shutil.copytree(
-                ROOT / component, destination / component,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
-            )
+        copy_source(destination)
         venv = Path(directory) / "venv"
         env = {key: value for key, value in os.environ.items() if not key.startswith("PYTHON")}
         env.update(PYTHONIOENCODING="utf-8", PYTHONUTF8="1")

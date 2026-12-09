@@ -123,7 +123,7 @@ class SecurityTests(unittest.TestCase):
         cards = re.compile(r"\d(?:[ \t.\-]?\d){15,}")
         allowed = {
             "README.md", ".github/workflows/eval.yml", "data/lite.jsonl",
-            "eval/agents.py", "tests/__init__.py",
+            "eval/agents.py", "tests/__init__.py", "tests/fixtures/counterexamples.jsonl",
         }
         hits = []
         for path in sorted(ROOT.rglob("*")):
