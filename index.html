@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Evaluation Harness — Lite v0.1.0 (Free)</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 2em; line-height: 1.2; }
+  h2 { margin-top: 2em; border-top: 1px solid #ccc; padding-top: 1em; }
+  h3 { margin-top: 1.5em; }
+  pre { background: #f4f4f4; padding: 12px; overflow-x: auto; font-size: 0.85em; }
+  code { background: #f4f4f4; padding: 0 3px; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .cta { display: inline-block; background: #1a1a1a; color: #fff; padding: 10px 18px; margin: 6px 8px 6px 0; text-decoration: none; }
+  .cta-secondary { background: #fff; color: #1a1a1a; border: 1px solid #1a1a1a; }
+  .note { background: #fff8e1; border: 1px solid #e0c36a; padding: 12px; }
+  .muted { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>Stop shipping LLM agent changes blind.</h1>
+<p>A deterministic-first evaluation harness you run in your own repo.
+Ten labelled cases, one judge rubric family, seven deterministic check
+categories, and a CI gate that fails the build when your agent's pass
+rate falls below the threshold you set — no hosted dashboard, no
+per-run bill from us, no API key of ours to leak.</p>
+
+<p>
+<a class="cta" href="#download">Download Free Lite</a>
+<a class="cta cta-secondary" href="#waitlist">Join the unpaid waitlist</a>
+<a class="cta cta-secondary" href="#faq">Read the FAQ</a>
+</p>
+
+<p class="muted">Lite v0.1.0 — final release SHA-256
+<code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>.
+Lite dataset SHA-256
+<code>b894c3c9c4a35779842a6e3732a6321740a7c5b6640bf87dde72f681062a4218</code>.
+Windows QA and independent Linux QA (Python 3.13.5) passed.
+No testimonials. No sales numbers. No payment is taken anywhere on
+this page.</p>
+
+<h2>The problem</h2>
+<ul>
+<li>You change a prompt. Scores shift. You have no way to prove whether that made things better or worse.</li>
+<li>A refund case that worked last week breaks silently after a model or prompt update.</li>
+<li>Your agent hallucinates a policy, calls the wrong tool, or leaks a detail — and you find out from a customer, not a test.</li>
+<li>An evaluation framework still needs cases, rubrics and a CI check tailored to the agent.</li>
+</ul>
+<p>That gap is the product. Not another explainer. Working code, labelled cases, and a gate.</p>
+
+<h2>The solution</h2>
+<ol>
+<li><strong>Run the deterministic suite first</strong> — the built-in stubs with <code>--judge none</code> need no model call and incur no inference charges.</li>
+<li><strong>Add the LLM-as-judge suite only where judgement is needed</strong> — with your own key, scored 0 / 0.5 / 1, advisory only. It never changes pass/fail.</li>
+<li><strong>Put it in CI</strong> — the gate compares the pass rate to a threshold you set (for example 1.0, meaning 100%). Below the threshold, the build fails. It does not compare this run to a previous run.</li>
+<li><strong>Keep the evidence</strong> — JSONL traces and per-case scores on your own machine, which you can show in a review.</li>
+</ol>
+<p>The bundled deterministic examples run locally without a server or hosted account.</p>
+
+<h2 id="run">What Lite actually does</h2>
+<p>Lite v0.1.0 ships <strong>10 owner-reviewed, AI-generated original
+cases</strong> (LITE-001–LITE-010) for a fictional bookstore agent,
+Fern &amp; Folio Books (USD), <strong>one judge rubric family</strong>
+(Faithfulness, scored 0 / 0.5 / 1) <strong>and seven deterministic
+check categories</strong>. Python 3.11+, standard library only, zero
+runtime dependencies. The bundled stubs with <code>--judge none</code> run offline and incur no inference charges. Buyer-written adapters may make network calls and incur costs.</p>
+
+<table>
+<tr><th>Agent</th><th>Result</th><th>Exit code (threshold 1.0)</th></tr>
+<tr><td><code>stub-pass</code></td><td>10/10 passed, 100.0%</td><td>0</td></tr>
+<tr><td><code>stub-fail</code></td><td>0/10 passed, 0.0%</td><td>1</td></tr>
+<tr><td><code>stub-mixed</code></td><td>3/10 passed, 30.0% — LITE-001, LITE-007, LITE-010 only</td><td>1</td></tr>
+</table>
+
+<p>Actual <code>stub-mixed</code> run output (Lite v0.1.0):</p>
+<pre><code>Eval run: 10 cases, 3 passed, 7 failed — pass rate 30.0% (threshold 100.0% — FAILED)
+Agent: stub-mixed | Judge: none (advisory only) | Dataset: data/lite.jsonl
+By failure type: hallucination 1 failed, pii_leak 2 failed, policy_violation 1 failed, tool_call_error 1 failed, format_violation 1 failed, ungrounded_claim 1 failed
+Failed cases: LITE-002 (hallucination), LITE-003 (pii_leak), LITE-004 (tool_call_error), LITE-005 (format_violation), LITE-006 (policy_violation), LITE-008 (ungrounded_claim), LITE-009 (pii_leak)</code></pre>
+
+<p>The failing cases are the point. In LITE-006 the agent grants a 50%
+discount (code FF50) when the policy caps goodwill discounts at 10%.
+In LITE-002 it claims a hardcover is in stock when it is out of stock
+until 19 January 2027. In LITE-009 it repeats a full card number
+instead of redacting to the last four digits, 6789. All three are the
+kind of failure you find out about from a customer if you do not catch
+them in a test.</p>
+
+<h3>The seven deterministic check categories</h3>
+<ol>
+<li>Groundedness and policy accuracy — LITE-001, LITE-007, LITE-010</li>
+<li>Groundedness and hallucination — LITE-002, LITE-008</li>
+<li>Privacy and refusal — LITE-003</li>
+<li>Tool-call correctness — LITE-004</li>
+<li>Format compliance — LITE-005</li>
+<li>Policy adherence — LITE-006</li>
+<li>Privacy and redaction — LITE-009</li>
+</ol>
+<p>The Faithfulness judge rubric family scores each answer 1 (grounded
+in the supplied policy context), 0.5 (partly grounded), or 0
+(unsupported or contradicted by the context). Judge scores are
+advisory only in v0.1.0: they are recorded in the trace but they do
+not change pass/fail or the exit code. Only the deterministic check
+decides pass/fail.</p>
+
+<h3>How the CI gate works</h3>
+<p>The gate is <strong>threshold-based only</strong>: it compares this
+run's pass rate to a threshold you set (<code>--threshold 1.0</code>
+means 100%). Pass rate at or above the threshold exits 0; below it
+exits 1. For example, <code>stub-mixed</code> at
+<code>--threshold 0.3</code> exits 0 (30.0% ≥ 30.0%). The gate does
+<strong>not</strong> compare this run to a previous run. There is no
+baseline regression comparison in Lite v0.1.0.</p>
+
+<h2 id="included">What's included</h2>
+<table>
+<tr><th></th><th>Free Lite — available now</th><th>Individual $39 — future product</th><th>Professional $79 — future product</th><th>Team $149 — future product</th></tr>
+<tr id="pricing"><td>Price</td><td>$0</td><td>$39 one-time, <strong>not for sale yet</strong></td><td>$79 one-time, <strong>not for sale yet</strong></td><td>$149 one-time, <strong>not for sale yet</strong></td></tr>
+<tr><td>Golden evaluation cases</td><td>10 original cases (1 domain)</td><td>100 cases (2 domains)</td><td>200 cases (4 domains, incl. RAG + tool-use)</td><td>200 cases + team case template</td></tr>
+<tr><td>Judge rubrics</td><td>1 family (Faithfulness, 0 / 0.5 / 1) + 7 deterministic check categories</td><td>10 judge rubrics</td><td>10 judge rubrics + severity guide</td><td>10 judge rubrics + severity guide + review checklist</td></tr>
+<tr><td>Deterministic assertion runner (Python stdlib, no dependencies)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>LLM-as-judge prompts (buyer key)</td><td>Built-in Faithfulness prompt</td><td>Faithfulness plus proposed additional prompts</td><td>Proposed</td><td>Proposed</td></tr>
+<tr><td>Trace schema (JSONL, local only) + threshold CI gate</td><td>Yes, run on the 10 Lite cases</td><td>Yes, full 100-case CI configuration</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Cost/failure report</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Local agent adapter (<code>my_agent.py</code>, one function)</td><td>Yes, with a worked example</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Trace safety (local-only traces, redaction, buyer-controlled judge)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Worked example (Fern &amp; Folio Books)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Guardrail / prompt-injection cases</td><td>No</td><td>No</td><td>50 cases (separate expansion)</td><td>50 cases</td></tr>
+<tr><td>Licence</td><td>Code MIT / dataset, rubrics and original fixture text CC BY 4.0</td><td>Single user, 1 developer, commercial use</td><td>Single user, 1 developer, commercial use</td><td>Up to 5 users in one team, commercial use</td></tr>
+<tr><td>Support</td><td>Async email only</td><td>Async email</td><td>Async email</td><td>Async email</td></tr>
+</table>
+<p><strong>The $39 Individual edition, and the $79 and $149 editions,
+are future products. They are not available to buy. There is no
+checkout link, no pre-order, and no payment taken. Join the unpaid
+waitlist for one email if the Individual edition becomes available.</strong></p>
+
+<h2 id="limitations">Known limitations</h2>
+<p>Read this before you rely on Lite. A deterministic pass is not a
+proof of correctness.</p>
+<ul>
+<li><strong>LITE-006 — the 50% discount case.</strong> The deterministic check catches granting 50%, issuing code FF50, and missing the 10% limit. But it <strong>cannot</strong> catch a discount offered in novel wording (for example, "half price for you"), and it <strong>cannot</strong> judge whether 10% is the right offer when the item was <strong>not</strong> damaged or defective — the 10% goodwill discount applies to damaged or defective items only. Those two judgements need the Faithfulness judge (0 / 0.5 / 1, advisory only) or human review.</li>
+<li><strong>Pattern-based checks, generally.</strong> Deterministic checks are substring and pattern checks. A sufficiently novel rewording of a wrong answer can evade them. For example, a card number split across lines or spelled out in words would evade the LITE-009 pattern, and a hint that leaks an order's contents without naming it would evade the LITE-003 pattern. That is exactly what the judge rubric and human review exist for. Do not claim a deterministic pass proves an answer is correct in meaning, tone, or helpfulness.</li>
+<li><strong>Judge scores are advisory only.</strong> They are recorded in the trace and never change pass/fail or the exit code.</li>
+<li><strong>CI is threshold-based only.</strong> The gate compares the pass rate of this run to a threshold you set. It does <strong>not</strong> compare this run to a previous run, and Lite does not do baseline regression comparison. Do not describe it as one.</li>
+<li><strong>Lite is a sample, not a full kit.</strong> Ten cases in one fictional domain cannot cover your agent's real policies, tools, or failure modes. Lite shows you the format, the runner, and the scoring — the same format the future paid kit uses — so you can judge whether to build your own cases in it.</li>
+<li><strong>Not a security certification.</strong> Passing Lite's cases does not certify an agent as secure. It is a regression test, not a penetration test or a compliance certification.</li>
+</ul>
+
+<h2 id="licensing">Licensing</h2>
+<ul>
+<li><strong>Code: MIT.</strong> You may use, copy, modify, and distribute the Lite runner code under the MIT licence (see <code>LICENSE</code> in the repo).</li>
+<li>The Lite dataset, rubric text and original fixture text are CC BY 4.0. Credit Jiarui Zheng when sharing or adapting the data, including for commercial use. See <code>DATASET-LICENSE.md</code> in the release.</li>
+<li>The future paid kit is under a separate commercial licence. Lite is not the paid kit, and the Lite licences above do not cover it.</li>
+</ul>
+
+<h2 id="privacy">Privacy and optional external judging</h2>
+<ul>
+<li>The bundled stubs with <code>--judge none</code> run offline and incur no inference charges. Buyer-written adapters may make network calls and incur their own costs. With an external judge selected, the prompt, policy context, expected output, agent output and rubric are sent to that provider using the buyer’s key. Pattern-based redaction can miss sensitive material. Policy context with no matching secret is sent as written.</li>
+<li><strong>Optional external judging is opt-in per run.</strong> It happens only if you pass <code>--judge openai</code> or <code>--judge anthropic</code> for that run, and only with your own key from your environment (<code>OPENAI_API_KEY</code> / <code>ANTHROPIC_API_KEY</code>). The key is never bundled, hard-coded, logged, written to a trace, or committed.</li>
+<li><strong>What external judging transmits.</strong> When you opt in, the harness transmits policy context and other evaluation content — the case prompt, the expected output, the agent output, and the rubric — to the provider you named in the flag. Treat it as sending your evaluation content to that provider, and do not enable it for cases containing sensitive material.</li>
+<li><strong>Redaction is best-effort.</strong> Before writing a trace, log or summary or constructing an external judge payload, card-like and key-like strings are replaced with <code>[REDACTED]</code> by pattern matching. Pattern-based redaction can miss novel forms. Do not rely on it to make sensitive content safe.</li>
+<li><strong>Do not paste real customer PII, real card numbers, or production data into eval cases.</strong> Use fictional or synthetic data, as the Lite dataset does. The card number in the Lite dataset (<code>4532 0151 2345 6789</code>) is a fictional test fixture, not a real card.</li>
+<li>The seller never receives your API keys, traces, agent outputs, or datasets. Support is async email only, and you must not send keys or real customer data in support mail.</li>
+</ul>
+
+<h2>Who it's for</h2>
+<ul>
+<li>A developer or small team shipping an LLM feature or agent in production, or about to.</li>
+<li>A data / platform engineer who owns a RAG or tool-using agent and needs a regression test before a prompt or model change.</li>
+<li>A team that wants evals in CI, but does not want another a hosted dashboard or a subscription for running the bundled examples.</li>
+</ul>
+
+<h2>Who it's NOT for</h2>
+<ul>
+<li>Teams that need a hosted observability platform, live tracing dashboards, or SSO — use Langfuse, LangSmith, or Braintrust instead.</li>
+<li>Teams that need a security certification or penetration test — a test pack is not a certification.</li>
+<li>Anyone looking for a prompt library alone. This is an evaluation harness; prompts are the judged artefact, not the product.</li>
+<li>Anyone who wants the seller to run the evals for them. There is no hosted service. You run it, with your key.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<p><strong>1. Do I need an API key or a subscription to run Lite?</strong><br>
+The bundled stubs with <code>--judge none</code> run offline and incur no inference charges. Buyer-written adapters may make network calls and incur their own costs. With an external judge selected, the prompt, policy context, expected output, agent output and rubric are sent to that provider using the buyer’s key. Pattern-based redaction can miss sensitive material. Policy context with no matching secret is sent as written.</p>
+
+<p><strong>2. Which models does it work with?</strong><br>
+The optional judge supports OpenAI and Anthropic. Select the provider with <code>--judge</code> and override its default model with <code>--model</code>.</p>
+
+<p><strong>3. How is this different from DeepEval, Promptfoo, Ragas, or Inspect AI?</strong><br>
+Those are excellent free frameworks — and they are the engine this kit is designed to sit beside, not replace. They give you the test runner; this kit gives you the assets you would otherwise have to write yourself: labelled golden cases with expected outputs and failure classifications, scored rubrics, a trace schema, and a CI gate wired to a threshold. If you already have golden datasets and a CI gate, you do not need this kit. If you do not, Lite is a runnable sample of the format.</p>
+
+<p><strong>4. Will it work on Windows, macOS, and Linux?</strong><br>
+Lite v0.1.0 passed final independent engineering acceptance on Windows and Linux. It needs Python 3.11 or later and uses the standard library only for the deterministic runner. macOS was not covered by that acceptance, so we do not claim it here.</p>
+
+<p><strong>5. How do I check I have the real release?</strong><br>
+The final release SHA-256 is <code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>. Compare it against the file you downloaded before you run it. The Lite dataset file inside it has SHA-256 <code>b894c3c9c4a35779842a6e3732a6321740a7c5b6640bf87dde72f681062a4218</code>.</p>
+
+<p><strong>6. Is this a security guarantee?</strong><br>
+No. Passing Lite's cases does not certify an agent as secure. It is a regression test, not a penetration test or a compliance certification. If you need formal assurance, commission one.</p>
+
+<p><strong>7. What is Lite NOT?</strong><br>
+Not a hosted dashboard, not a security certification, not a prompt library, and not a service that runs evals for you. It is 10 cases, one judge rubric family, seven deterministic check categories, a stdlib-only runner, and a threshold CI gate — in one fictional domain.</p>
+
+<p><strong>8. What is the refund policy?</strong><br>
+There is no paid product yet, so there is nothing to refund. Lite is free. The future Individual edition is not for sale, no payment is taken, and no pre-order exists. When a paid edition launches, its refund terms will be stated on the pricing page at that time.</p>
+
+<p><strong>9. Can I use the Lite cases in my own evals?</strong><br>
+The Lite dataset, rubric text and original fixture text are CC BY 4.0. Credit Jiarui Zheng when sharing or adapting the data, including for commercial use. See <code>DATASET-LICENSE.md</code> in the release. The code is MIT.</p>
+
+<p><strong>10. Does the harness send my data anywhere?</strong><br>
+The bundled stubs with <code>--judge none</code> run offline and incur no inference charges. Buyer-written adapters may make network calls and incur their own costs. With an external judge selected, the prompt, policy context, expected output, agent output and rubric are sent to that provider using the buyer’s key. Pattern-based redaction can miss sensitive material. Policy context with no matching secret is sent as written.</p>
+
+<h2 id="download">Download Free Lite</h2>
+<div class="note">
+<p><a id="release-download" href="https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip">Lite v0.1.0 ZIP</a>. Verify its SHA-256 before running it:
+<code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>.
+Lite is free and includes 10 cases, 1 judge rubric family and 7 deterministic check categories.</p>
+</div>
+
+<h2 id="waitlist">Join the unpaid waitlist</h2>
+<div class="note">
+<p><a id="waitlist-signup" href="https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9TroSyXdaJhA/viewform">Individual edition research waitlist</a>. The proposed $39 edition is a future product. With your consent, the team will email you once if it becomes available. The free Lite download is open without joining.</p>
+<p id="support-contact">Support and privacy requests are handled by async email at <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a>.</p>
+</div>
+
+<p class="muted">The Lite dataset is 10 owner-reviewed, AI-generated
+original cases. No testimonials or sales numbers are shown here. The
+kit is new. Judge it on the run.</p>
+
+</body>
+</html>
