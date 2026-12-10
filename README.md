@@ -124,6 +124,8 @@ https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9T
 
 **Honest limits:** deterministic checks catch known wordings only — a novel paraphrase of a failure can evade them. The LLM judge has not been validated against this dataset (the external judge test has not been run) and its scores are advisory only. macOS hosted CI for the Individual edition has not yet been measured. Passing the 100 cases does not prove an agent is safe or correct on real customer traffic, and this is not a security certification.
 
+These terms apply only to the planned paid Individual edition and do not change the free Lite edition's licences (MIT for code, CC BY 4.0 for the dataset). Polar production onboarding is pending approval; no checkout is available yet. These terms are draft and subject to change before launch.
+
 **Support:** async email only — jiaruizheng0714@gmail.com. We aim to reply within 3 business days; that is a target, not a contractual SLA. Support covers installation, running the kit and interpreting results — not debugging your agent or writing your prompts.
 
 ## Known limitations
