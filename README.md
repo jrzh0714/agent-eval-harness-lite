@@ -109,6 +109,23 @@ comparison in Lite v0.1.0.
 
 Lite includes the built-in Faithfulness judge prompt in `eval/judge.py`, local JSONL traces and a threshold CI gate for the ten cases. The proposed $39 Individual edition would add cases, judge rubrics and prompts, and cost/failure reporting. The waitlist is unpaid.
 
+## Individual edition — commercial terms
+
+The Individual edition is a future product. It is **not for sale yet**. There is no checkout link, no pre-order, and no payment is taken. Join the unpaid waitlist for one email if it becomes available:
+https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9TroSyXdaJhA/viewform
+
+**Price when it becomes available: $39 USD, one-time.** No subscription. Applicable sales tax / VAT is calculated at checkout. **Polar is the merchant of record and the seller of record**: Polar collects payment, collects and remits sales tax / VAT, and issues refunds. The purchase is a one-time payment for a downloadable ZIP plus a licence key.
+
+**What is included:** 100 original synthetic evaluation cases (50 bookstore / 50 travel; 37 golden / 63 trap; severity critical 8 / high 33 / medium 34 / low 25), 10 judge rubric families with 0 / 0.5 / 1 scoring anchors, deterministic assertions with paraphrase and counterexample fixtures, the evaluation runner (Python 3.11+, standard library only), the threshold CI gate with JSONL traces, the cost and failure report ($0.00 per run with `--judge none`), the agent adapter interface with two shipped examples, the reproducible CI configuration, and the quickstart and troubleshooting docs.
+
+**Use:** one named developer. Perpetual use of the purchased version — no expiry, no licence server, no mandatory telemetry. 12 months of included updates from purchase; security and critical patches are free for the life of the edition, even after the 12-month window. Out-of-window upgrades are 50% of the current list price. The licence key issued with purchase is proof of purchase and the credential presented to support to claim update access; it does not unlock or gate the runner. No redistribution, resale or sharing of the dataset or runner. Governed by New York law, subject to counsel confirmation.
+
+**Refunds:** 14-day refund window from purchase, subject to applicable law and merchant requirements. Refunds are issued through Polar as merchant of record; Polar may also refund a purchase itself up to 60 days after purchase, which is Polar's decision, not the seller's. Approved refunds are processed within 5 business days; allow up to 10 business days for the refund to appear, depending on the buyer's bank.
+
+**Honest limits:** deterministic checks catch known wordings only — a novel paraphrase of a failure can evade them. The LLM judge has not been validated against this dataset (the external judge test has not been run) and its scores are advisory only. macOS hosted CI for the Individual edition has not yet been measured. Passing the 100 cases does not prove an agent is safe or correct on real customer traffic, and this is not a security certification.
+
+**Support:** async email only — jiaruizheng0714@gmail.com. We aim to reply within 3 business days; that is a target, not a contractual SLA. Support covers installation, running the kit and interpreting results — not debugging your agent or writing your prompts.
+
 ## Known limitations
 
 - **LITE-006 — the 50% discount case.** The deterministic check
