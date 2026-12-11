@@ -122,7 +122,7 @@ https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9T
 
 **Refunds:** 14-day refund window from purchase, subject to applicable law and merchant requirements. Refunds are issued through Polar as merchant of record; Polar may also refund a purchase itself up to 60 days after purchase, which is Polar's decision, not the seller's. Approved refunds are processed within 5 business days; allow up to 10 business days for the refund to appear, depending on the buyer's bank.
 
-**Honest limits:** deterministic checks catch known wordings only — a novel paraphrase of a failure can evade them. The LLM judge has not been validated against this dataset (the external judge test has not been run) and its scores are advisory only. macOS hosted CI for the Individual edition has not yet been measured. Passing the 100 cases does not prove an agent is safe or correct on real customer traffic, and this is not a security certification.
+**Honest limits:** deterministic checks catch known wordings only — a novel paraphrase of a failure can evade them. The LLM judge has not been validated against this dataset (the external judge test has not been run) and its scores are advisory only. Hosted CI for the Individual edition passes on Ubuntu, Windows, and macOS × Python 3.11/3.12/3.13. Passing the 100 cases does not prove an agent is safe or correct on real customer traffic, and this is not a security certification.
 
 These terms apply only to the planned paid Individual edition and do not change the free Lite edition's licences (MIT for code, CC BY 4.0 for the dataset). Polar production onboarding is pending approval; no checkout is available yet. These terms are draft and subject to change before launch.
 
