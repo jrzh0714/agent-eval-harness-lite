@@ -114,7 +114,7 @@ Lite includes the built-in Faithfulness judge prompt in `eval/judge.py`, local J
 The Individual edition is a future product. It is **not for sale yet**. There is no checkout link, no pre-order, and no payment is taken. Join the unpaid waitlist for one email if it becomes available:
 https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9TroSyXdaJhA/viewform
 
-**Price when it becomes available: $39 USD, one-time.** No subscription. Applicable sales tax / VAT is calculated at checkout. **Polar is the merchant of record and the seller of record**: Polar collects payment, collects and remits sales tax / VAT, and issues refunds. The purchase is a one-time payment for a downloadable ZIP plus a licence key.
+**Price when it becomes available: $39 USD, one-time.** No subscription. Applicable sales tax / VAT is calculated at checkout. **Polar is the merchant of record and the seller of record**: Polar collects payment, collects and remits sales tax / VAT, and issues refunds. The purchase is a one-time payment for a downloadable ZIP plus a licence key. The supplier and licensor is Jiarui Zheng, a New Jersey sole proprietor; Agent Eval Harness is the product name.
 
 **What is included:** 100 original synthetic evaluation cases (50 bookstore / 50 travel; 37 golden / 63 trap; severity critical 8 / high 33 / medium 34 / low 25), 10 judge rubric families with 0 / 0.5 / 1 scoring anchors, deterministic assertions with paraphrase and counterexample fixtures, the evaluation runner (Python 3.11+, standard library only), the threshold CI gate with JSONL traces, the cost and failure report ($0.00 per run with `--judge none`), the agent adapter interface with two shipped examples, the reproducible CI configuration, and the quickstart and troubleshooting docs.
 
@@ -126,7 +126,7 @@ https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9T
 
 These terms apply only to the planned paid Individual edition and do not change the free Lite edition's licences (MIT for code, CC BY 4.0 for the dataset). Polar production onboarding is pending approval; no checkout is available yet. These terms are draft and subject to change before launch.
 
-**Support:** async email only — jiaruizheng0714@gmail.com. We aim to reply within 3 business days; that is a target, not a contractual SLA. Support covers installation, running the kit and interpreting results — not debugging your agent or writing your prompts.
+**Support:** async email only — jiaruizheng0714@gmail.com. I aim to reply within 3 business days; that is a target, not a contractual SLA. Support covers installation, running the kit and interpreting results — not debugging your agent or writing your prompts.
 
 ## Known limitations
 
