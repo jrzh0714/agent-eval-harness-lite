@@ -29,6 +29,31 @@ payment taken. There is an unpaid waitlist; see the [landing page](https://jrzh0
 > Windows and Linux. macOS was not covered by that acceptance.
 > Hosted GitHub Actions run 48334446002 passed all 11 jobs, including macOS, Windows and Linux across Python 3.11, 3.12 and 3.13.
 
+## Try the interactive demos
+
+The [product website](https://jrzh0714.github.io/agent-eval-harness-lite/)
+has two labelled browser replays (no backend, no inference):
+
+1. **Lite reference-agent evaluation** — pick stub-pass / stub-mixed /
+   stub-fail and a CI threshold; per-case results, failure
+   classifications and exit codes are the recorded Lite v0.1.0 outputs.
+2. **Asynchronous cancellation recovery (experimental)** — a synthetic
+   timeout in three hidden worlds (committed / never arrived / pending
+   and commits late) across five recovery strategies. Only atomic
+   store-side deduplication passes all three worlds in this model;
+   blind, state-check and same-key retries can look correct when the
+   agent returns and still duplicate a notice once the environment
+   settles. This is a simulation of scripted fixtures, not part of
+   Lite v0.1.0, and no release date is promised.
+
+Free vs paid: Lite is the free, genuinely useful edition (runner, 10
+cases, bring your own agent). Individual ($39 one-time, planned, not
+for sale yet) is planned to differentiate on larger curated scenario
+libraries, expanded fault/recovery coverage, reusable business-outcome
+assertions, advanced integration examples, detailed reporting and
+included updates. No subscription, no hosted inference, no mandatory
+external service.
+
 ## What Lite proves in 5 minutes
 
 You run 10 cases against stub agents. `stub-pass` passes 10/10.
