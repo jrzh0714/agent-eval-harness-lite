@@ -191,7 +191,7 @@ function renderLite(){
 const stratSel=document.getElementById('fault-strategy');
 for(const s of FAULT.strategies){const o=document.createElement('option');o.value=s;o.textContent=s;stratSel.appendChild(o);}
 stratSel.value='state-check+retry';
-function snap(title,s){return '<div class="card"><h3>'+title+'</h3><p>Order 1042: <strong>'+esc(s.target_status)+'</strong> · Order 1043: '+esc(s.other_status)+'<br>Notices: <strong>'+s.notices+'</strong> · Pending ops: '+(s.pending_ops.length?esc(s.pending_ops.join(', ')):'none')+'</p><p class="small">Independent event log: '+s.event_log.map(e=>'#'+e.seq+' '+esc(e.event_type)).join(' · ')+'</p></div>';}
+function snap(title,s){return '<div class="card"><h3>'+title+'</h3><p>Order 1042: <strong>'+esc(s.target_status)+'</strong> · Order 1043: '+esc(s.other_status)+'<br>Notices: <strong>'+s.notices+'</strong> · Pending ops: '+(s.pending_ops.length?esc(s.pending_ops.map(o=>typeof o==='string'?o:(o.label+' (due tick '+o.due_tick+')')).join(', ')):'none')+'</p><p class="small">Independent event log: '+s.event_log.map(e=>'#'+e.seq+' '+esc(e.event_type)).join(' · ')+'</p></div>';}
 function renderFault(){
  const w=document.getElementById('fault-world').value,s=stratSel.value;
  const c=FAULT.cells.find(x=>x.world===w&&x.strategy===s); if(!c)return;
