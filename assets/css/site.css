@@ -85,8 +85,9 @@ select{padding:8px 12px;border-radius:9px;border:1px solid var(--border2);backgr
 .tabs button{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--border2);background:var(--surface);color:var(--muted);font:600 .92rem Inter,sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--emerald);color:var(--on-emerald);border-color:var(--emerald)}
 /* docs */
-.doclayout{display:grid;grid-template-columns:1fr;gap:28px;padding:36px 0 56px}
-.sidebar{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:14px}
+.doclayout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0 56px}
+.doclayout>*{min-width:0}
+.sidebar{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:14px;min-width:0}
 .sidebar a{display:flex;align-items:center;min-height:44px;padding:4px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.92rem}
 .sidebar a:hover{color:var(--text);background:var(--surface2)}
 .sidebar a[aria-current=page]{color:var(--text);font-weight:700;background:var(--surface2)}
@@ -125,3 +126,46 @@ figure svg.diagram{display:block;width:min(560px,100%);height:auto;border:1px so
 .diagram .d-fail{stroke:var(--fail);stroke-dasharray:7 6}
 .diagram .d-arrow{stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .verdict:empty{margin:0}
+
+/* verifier fixes 2026-12-15: anchor offset, mobile nav/sidebar wrap,
+   scroll affordance. Header height: desktop one row (~57px); <=899px the
+   brand row plus wrapped nav rows (two rows at 375px, ~147px). */
+:root{--header-offset:76px}
+html{scroll-padding-top:var(--header-offset)}
+[id]{scroll-margin-top:var(--header-offset)}
+@media(max-width:899px){
+  :root{--header-offset:160px}
+  /* wrap instead of horizontal scroll: every nav item fully visible in
+     two rows at 375px, no truncated/hidden items. Explicit grid
+     placement keeps the theme button in the brand row (auto-placement
+     otherwise orphans it below the full-width nav row). */
+  nav.main{grid-row:2;flex-wrap:wrap;overflow:visible}
+  nav.main a{padding:0 6px;font-size:.84rem}
+  .brand{grid-row:1;grid-column:1;min-width:0}
+  .theme-btn{grid-row:1;grid-column:2;justify-self:end;flex:none}
+}
+@media(min-width:700px) and (max-width:899px){:root{--header-offset:116px}}
+@media(max-width:979px){
+  /* docs sidebar chips wrap to fully visible rows instead of scrolling */
+  .sidebar nav{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+  .sidebar a{flex:1 1 140px;white-space:normal;line-height:1.3;background:var(--surface2)}
+}
+/* scroll shadows: edge shadow appears only while table/code content
+   actually overflows that edge (background-attachment local vs scroll) */
+.tablewrap{background:
+  linear-gradient(to right,var(--surface) 30%,transparent),
+  linear-gradient(to right,transparent,var(--surface) 70%) 100% 0,
+  radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.22),transparent),
+  radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.22),transparent) 100% 0;
+  background-color:var(--surface);background-repeat:no-repeat;
+  background-size:44px 100%,44px 100%,16px 100%,16px 100%;
+  background-attachment:local,local,scroll,scroll}
+pre{background:
+  linear-gradient(to right,var(--codebg) 30%,transparent),
+  linear-gradient(to right,transparent,var(--codebg) 70%) 100% 0,
+  radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.5),transparent),
+  radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.5),transparent) 100% 0;
+  background-color:var(--codebg);background-repeat:no-repeat;
+  background-size:44px 100%,44px 100%,16px 100%,16px 100%;
+  background-attachment:local,local,scroll,scroll}
+pre,.tablewrap{scrollbar-width:thin}
