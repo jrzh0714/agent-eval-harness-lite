@@ -1,0 +1,6 @@
+# Agentest interoperability tutorial (experimental)
+> Status: Lite v0.1.0 is the released free pack. Anything labelled **0.2.0-rc / experimental** here is unreleased and not available for download. Individual ($39 one-time, zero recurring) is not for sale yet; no checkout, no pre-order.
+
+Experimental prototype only — not a shipped Lite/Individual feature, no release promised. The prototype exporter converts instrumented execution records to OTLP/JSONL in agentest's documented shape (tool name, arguments, result, order, per-call status, plus prompt/reply/final state when available), redacted by default, provenance fail-closed (agent-claimed evidence is refused unless explicitly opted in and labelled truthfully; agentest does not enforce that attribute). It does not reimplement agentest's check catalogue.
+
+Verified Dec 12, 2026 against agentest-ai 3.9.0 in an isolated venv: 8 exported fault traces accepted; one grading divergence was agentest-side semantics, not an export defect. Round 3: agentest's unflagged duplicate in async scenario C is missing exported information (settled/event-log evidence is not in the trace), not a defect — no issue warranted. Catalogue is 165 checks; evaluated runs reported 130 check IDs — do not claim all 165 ran. Re-verify agentest facts before any public claim (young project).
