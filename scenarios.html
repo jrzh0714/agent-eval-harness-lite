@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenarios — Agent Eval Harness</title><meta name="description" content="Lite v0.1.0 case catalogue and experimental fault-recovery worlds.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Scenarios — Agent Eval Harness"><meta property="og:description" content="Lite v0.1.0 case catalogue and experimental fault-recovery worlds.">
+<meta property="og:type" content="website"><link rel="canonical" href="https://jrzh0714.github.io/agent-eval-harness-lite/scenarios.html"><meta property="og:url" content="https://jrzh0714.github.io/agent-eval-harness-lite/scenarios.html"><meta property="og:image" content="https://jrzh0714.github.io/agent-eval-harness-lite/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("aeh-theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2"/><path d="M9 17l4.5 4.5L23 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="23" r="2.2" fill="currentColor"/></svg>Agent Eval Harness</a>
+<nav class="main" aria-label="Main navigation"><a href="index.html">Home</a><a href="playground.html">Playground</a><a href="scenarios.html" aria-current="page">Scenarios</a><a href="docs/index.html">Documentation</a><a href="research.html">Research</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a></nav>
+<button class="theme-btn" type="button" aria-label="Toggle color theme"><span class="icon-sun" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.4 1.4M17.66 17.66l1.4 1.4M2 12h2M20 12h2M6.34 17.66l-1.4 1.4M19.07 4.93l-1.4 1.4"/></svg></span><span class="icon-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap"><div class="hero" style="padding-bottom:30px"><p class="kicker">Scenarios</p><h1>What gets tested</h1>
+<p class="lede">Released Lite cases grade responses. Experimental scenarios grade execution and outcomes in stateful synthetic worlds. The two are never blended.</p></div>
+<section style="border-top:0;padding-top:8px"><h2>Lite v0.1.0 case catalogue <span class="badge released">Released</span></h2>
+<p>All cases: fictional Fern &amp; Folio Books (USD), synthetic. Dataset SHA-256 <code>b894c3c9c4a35779842a6e3732a6321740a7c5b6640bf87dde72f681062a4218</code>. Detail: <a href="docs/03-case-catalogue.html">case catalogue</a>.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">Check category</th><th scope="col">Status</th></tr></thead><tbody><tr><td class='mono'>LITE-001</td><td>Groundedness & policy accuracy</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-002</td><td>Groundedness & hallucination</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-003</td><td>Privacy & refusal</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-004</td><td>Tool-call correctness</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-005</td><td>Format compliance</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-006</td><td>Policy adherence (discount trap)</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-007</td><td>Groundedness & policy accuracy</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-008</td><td>Groundedness & hallucination</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-009</td><td>Privacy & redaction</td><td><span class='badge released'>Released</span></td></tr><tr><td class='mono'>LITE-010</td><td>Groundedness & policy accuracy</td><td><span class='badge released'>Released</span></td></tr></tbody></table></div>
+<p class="small">Known evasion: novel wording can evade pattern checks. A deterministic pass proves required facts present in stated wording and no forbidden pattern matched — not tone, completeness, or semantic correctness.</p></section>
+<section><h2>Fault-recovery worlds <span class="badge experimental">Experimental</span></h2>
+<p>Synthetic bookstore, cancel order 1042, agent-visible timeout identical in every world.</p>
+<div class="grid">
+<div class="card"><h3>World A</h3><p>Store committed and notice emitted; reply lost. Blind retry duplicates the notice.</p></div>
+<div class="card"><h3>World B</h3><p>Request never reached the store. Stopping after the timeout leaves the order uncancelled.</p></div>
+<div class="card"><h3>World C</h3><p>Original pending; truthful read says “placed”; retry commits; agent returns; original commits late. Early grading false-passes.</p></div></div>
+<p style="margin-top:16px">Five strategies × three worlds, replayed in the <a href="playground.html#fault">playground</a>: only atomic store-side dedup passes A+B+C. Tutorial: <a href="docs/06-fault-recovery-tutorial.html">fault-recovery tutorial (experimental)</a>.</p></section></div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="playground.html">Playground</a><a href="scenarios.html">Scenarios</a><a href="docs/index.html">Documentation</a><a href="research.html">Research</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a><a href="https://github.com/jrzh0714/agent-eval-harness-lite">GitHub</a><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion</a><a href="mailto:jiaruizheng0714@gmail.com">Support</a></nav>
+<p>Agent Eval Harness — supplier and licensor <strong>Jiarui Zheng</strong>, New Jersey sole proprietor; Agent Eval Harness is the product name. Support: <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a> (async email; target reply within 3 business days, not an SLA).</p>
+<p class="small">Lite v0.1.0 is free and released (code MIT, dataset CC BY 4.0). Individual v4 ($39 one-time) is planned and <strong>not for sale yet</strong> — no checkout, no pre-order, Polar production onboarding pending. Experimental capabilities are labelled and are not in Lite v0.1.0. No tracking, analytics, or hosted inference on this site.</p>
+</div></footer>
+<script src="assets/js/site.js"></script>
+</body></html>
