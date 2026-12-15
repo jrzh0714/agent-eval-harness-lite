@@ -1,35 +1,43 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CI integration — Agent Eval Harness docs</title>
-<meta name="description" content="Agent Eval Harness Lite documentation. Lite v0.1.0 released free; experimental material labelled; Individual $39 planned, not for sale yet.">
-<style>
-:root{--bg:#0b1020;--panel:#131a30;--ink:#e8ecf8;--muted:#a9b4d0;--accent:#6ee7a8;--accent2:#7cc4ff;--warn:#ffd479;--line:#263157}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-a{color:var(--accent2)}a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-nav.site{border-bottom:1px solid var(--line);padding:14px 0}nav.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-nav.site a{text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}nav.site a[aria-current]{color:var(--accent);font-weight:700}
-main{padding:36px 0 56px}h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2}
-pre{background:#070b16;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.88rem}
-code{font-family:ui-monospace,Menlo,monospace}blockquote{border-left:3px solid var(--warn);margin:16px 0;padding:4px 16px;color:var(--muted)}
-table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--panel)}
-img{max-width:100%;height:auto}footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<nav class="site" aria-label="Documentation"><div class="wrap"><a href="index.html">Documentation</a><a href="00-start-here.html">Start Here</a><a href="01-quickstart.html">5-minute quickstart</a><a href="02-architecture.html">Architecture</a><a href="03-case-catalogue.html">Case catalogue</a><a href="04-agent-integration.html">Agent integration</a><a href="05-agentest-interoperability.html">Agentest interoperability (experimental)</a><a href="06-fault-recovery-tutorial.html">Fault-recovery tutorial (experimental)</a><a href="07-ci-integration.html" aria-current="page">CI integration</a><a href="08-example-reports.html">Example reports</a><a href="09-troubleshooting.html">Troubleshooting</a><a href="10-privacy-licensing.html">Privacy & licensing</a></div></nav>
-<main><div class="wrap">
-<h1>CI integration</h1>
-<blockquote>Status: Lite v0.1.0 is the released free pack. Anything labelled <strong>0.2.0-rc / experimental</strong> here is unreleased and not available for download. Individual ($39 one-time, zero recurring) is not for sale yet; no checkout, no pre-order.</blockquote>
-<p>Gate = threshold only: pass rate ≥ <code>--threshold</code> exits 0, below exits 1. No baseline regression comparison in v0.1.0. Example (adapt paths/agent):</p>
-<pre><code># .github/workflows/eval.yml (v0.1.0 ships a threshold CI example)
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI integration — Agent Eval Harness docs</title><meta name="description" content="CI integration: Agent Eval Harness documentation. Lite v0.1.0 released; experimental material labelled.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="CI integration — Agent Eval Harness docs"><meta property="og:description" content="CI integration: Agent Eval Harness documentation. Lite v0.1.0 released; experimental material labelled.">
+<meta property="og:type" content="website"><link rel="canonical" href="https://jrzh0714.github.io/agent-eval-harness-lite/docs/07-ci-integration.html"><meta property="og:url" content="https://jrzh0714.github.io/agent-eval-harness-lite/docs/07-ci-integration.html"><meta property="og:image" content="https://jrzh0714.github.io/agent-eval-harness-lite/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("aeh-theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2"/><path d="M9 17l4.5 4.5L23 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="23" r="2.2" fill="currentColor"/></svg>Agent Eval Harness</a>
+<nav class="main" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../playground.html">Playground</a><a href="../scenarios.html">Scenarios</a><a href="../docs/index.html" aria-current="page">Documentation</a><a href="../research.html">Research</a><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a></nav>
+<button class="theme-btn" type="button" aria-label="Toggle color theme"><span class="icon-sun" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.4 1.4M17.66 17.66l1.4 1.4M2 12h2M20 12h2M6.34 17.66l-1.4 1.4M19.07 4.93l-1.4 1.4"/></svg></span><span class="icon-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap doclayout"><aside class="sidebar"><nav aria-label="Documentation"><a href="index.html">Documentation home</a><a href="00-start-here.html">Start Here</a><a href="01-quickstart.html">5-minute quickstart</a><a href="02-architecture.html">Architecture</a><a href="03-case-catalogue.html">Case catalogue</a><a href="04-agent-integration.html">Agent integration</a><a href="05-agentest-interoperability.html">agentest interoperability (experimental)</a><a href="06-fault-recovery-tutorial.html">Fault-recovery tutorial (experimental)</a><a href="07-ci-integration.html" aria-current="page">CI integration</a><a href="08-example-reports.html">Example reports</a><a href="09-troubleshooting.html">Troubleshooting</a><a href="10-privacy-licensing.html">Privacy & licensing</a></nav></aside><article class="doc"><p class="kicker">Documentation</p><h1>CI integration</h1><p><span class="badge released">Lite v0.1.0 · released</span></p><div class="status"><strong>Status:</strong> Lite v0.1.0 is the released free pack. Anything labelled <strong>0.2.0-rc / experimental</strong> here is unreleased and not available for download. Individual ($39 one-time, zero recurring) is not for sale yet; no checkout, no pre-order.</div>
+<h2 id="the-gate-is-the-threshold">The gate is the threshold</h2>
+<p>Lite&#x27;s CI gate is deliberately simple: if the pass rate is at or above <code>--threshold</code>, the run exits 0; below it, the run exits 1. Your pipeline needs nothing more than to treat a non-zero exit as a failed step. There is no baseline regression comparison in v0.1.0 — no stored previous run, no diffing — so the threshold you choose is the entire policy. Choose it as a statement about how much failure you are willing to ship, and revisit it when the case set grows.</p>
+<p>The stub agents make the arithmetic concrete. Stub-pass (10/10) exits 0 at every threshold up to 1.0. Stub-mixed (3/10) exits 0 at thresholds 0 and 0.3, and 1 at 0.5, 0.8, and 1.0. Stub-fail (0/10) exits 0 only at threshold 0. A threshold of 0 therefore gates nothing; it is useful only for a report-only run while you are still wiring things up.</p>
+<h2 id="example-workflow">Example workflow</h2>
+<p>Lite v0.1.0 ships a threshold CI example; adapt the paths and agent to your repo:</p>
+<pre><code class="language-yaml"># .github/workflows/eval.yml (v0.1.0 ships a threshold CI example)
 steps:
   - uses: actions/checkout@v4
   - uses: actions/setup-python@v5
     with: {python-version: &#x27;3.11&#x27;}
   - run: python -m eval run --dataset data/lite.jsonl --agent stub-pass --judge none --output results/trace.jsonl --threshold 1.0</code></pre>
-<p>Do not lower the threshold to make a failing agent green; fix the agent. Review traces before uploading artifacts — they contain agent outputs. Hosted run 48334446002 passed 11 jobs (Ubuntu/Windows/macOS × Python 3.11/3.12/3.13) for v0.1.0 per its README.</p>
-</div></main>
-<footer><div class="wrap">Agent Eval Harness — supplier and licensor Jiarui Zheng, New Jersey sole proprietor. Support: <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a>. <a href="../index.html">Back to product page</a>.</div></footer>
+<p>Keeping <code>--judge none</code> in CI keeps the job offline, deterministic, and free of inference charges and key management. The judge is advisory and never changes pass or fail, so it has no place in a gate; run it separately, if at all, as a reporting step with your own key.</p>
+<h2 id="platform-coverage">Platform coverage</h2>
+<p>The v0.1.0 hosted CI run (48334446002) passed 11 jobs across Ubuntu, Windows, and macOS with Python 3.11, 3.12, and 3.13, per the release README. Lite is standard-library-only Python, so the same command is expected to behave identically on your runner; the exit code is the contract.</p>
+<h2 id="operating-the-gate-honestly">Operating the gate honestly</h2>
+<p>Do not lower the threshold to make a failing agent green; fix the agent, or add the failing behaviour as a case and accept the red build until it is fixed. A prompt or model change that silently reintroduces a fixed failure is exactly what the gate exists to catch, and it only catches it if the threshold stays put. When a run fails, the trace and the failure classifications tell you which cases broke and how; the <a href="08-example-reports.html">example reports</a> page shows how to read that output.</p>
+<p>Review traces before uploading them as build artifacts — they contain agent outputs. Pattern redaction is best-effort, not DLP, so a trace from a run against real data deserves the same handling as the data itself. Prefer synthetic cases in CI, keep retention short, and never commit API keys alongside the workflow.</p><div class="prevnext"><a href="06-fault-recovery-tutorial.html">← Fault-recovery tutorial (experimental)</a><a href="08-example-reports.html">Example reports →</a></div></article><aside class="toc"><h2>On this page</h2><div><a href="#the-gate-is-the-threshold">The gate is the threshold</a></div><div><a href="#example-workflow">Example workflow</a></div><div><a href="#platform-coverage">Platform coverage</a></div><div><a href="#operating-the-gate-honestly">Operating the gate honestly</a></div></aside></div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Footer"><a href="../index.html">Home</a><a href="../playground.html">Playground</a><a href="../scenarios.html">Scenarios</a><a href="../docs/index.html">Documentation</a><a href="../research.html">Research</a><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a><a href="https://github.com/jrzh0714/agent-eval-harness-lite">GitHub</a><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion</a><a href="mailto:jiaruizheng0714@gmail.com">Support</a></nav>
+<p>Agent Eval Harness — supplier and licensor <strong>Jiarui Zheng</strong>, New Jersey sole proprietor; Agent Eval Harness is the product name. Support: <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a> (async email; target reply within 3 business days, not an SLA).</p>
+<p class="small">Lite v0.1.0 is free and released (code MIT, dataset CC BY 4.0). Individual v4 ($39 one-time) is planned and <strong>not for sale yet</strong> — no checkout, no pre-order, Polar production onboarding pending. Experimental capabilities are labelled and are not in Lite v0.1.0. No tracking, analytics, or hosted inference on this site.</p>
+</div></footer>
+<script src="../assets/js/site.js"></script>
 </body></html>

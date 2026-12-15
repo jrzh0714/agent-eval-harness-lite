@@ -1,32 +1,43 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent integration — Agent Eval Harness docs</title>
-<meta name="description" content="Agent Eval Harness Lite documentation. Lite v0.1.0 released free; experimental material labelled; Individual $39 planned, not for sale yet.">
-<style>
-:root{--bg:#0b1020;--panel:#131a30;--ink:#e8ecf8;--muted:#a9b4d0;--accent:#6ee7a8;--accent2:#7cc4ff;--warn:#ffd479;--line:#263157}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-a{color:var(--accent2)}a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-nav.site{border-bottom:1px solid var(--line);padding:14px 0}nav.site .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-nav.site a{text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}nav.site a[aria-current]{color:var(--accent);font-weight:700}
-main{padding:36px 0 56px}h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2}
-pre{background:#070b16;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.88rem}
-code{font-family:ui-monospace,Menlo,monospace}blockquote{border-left:3px solid var(--warn);margin:16px 0;padding:4px 16px;color:var(--muted)}
-table{border-collapse:collapse;width:100%;margin:12px 0;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--panel)}
-img{max-width:100%;height:auto}footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<nav class="site" aria-label="Documentation"><div class="wrap"><a href="index.html">Documentation</a><a href="00-start-here.html">Start Here</a><a href="01-quickstart.html">5-minute quickstart</a><a href="02-architecture.html">Architecture</a><a href="03-case-catalogue.html">Case catalogue</a><a href="04-agent-integration.html" aria-current="page">Agent integration</a><a href="05-agentest-interoperability.html">Agentest interoperability (experimental)</a><a href="06-fault-recovery-tutorial.html">Fault-recovery tutorial (experimental)</a><a href="07-ci-integration.html">CI integration</a><a href="08-example-reports.html">Example reports</a><a href="09-troubleshooting.html">Troubleshooting</a><a href="10-privacy-licensing.html">Privacy & licensing</a></div></nav>
-<main><div class="wrap">
-<h1>Agent integration tutorial</h1>
-<blockquote>Status: Lite v0.1.0 is the released free pack. Anything labelled <strong>0.2.0-rc / experimental</strong> here is unreleased and not available for download. Individual ($39 one-time, zero recurring) is not for sale yet; no checkout, no pre-order.</blockquote>
-<p>Lite adapter contract: a Python callable <code>run_agent(prompt, policy_context) -&gt; str</code> (see <code>examples/my_agent_echo.py</code> in v0.1.0). Start with the echo example, then wrap your agent: map prompt+policy context to your framework call, return only the final reply string, keep keys in environment variables, never commit keys or real customer data into cases/traces.</p>
-<pre><code>def run_agent(prompt, policy_context):
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent integration — Agent Eval Harness docs</title><meta name="description" content="Agent integration: Agent Eval Harness documentation. Lite v0.1.0 released; experimental material labelled.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Agent integration — Agent Eval Harness docs"><meta property="og:description" content="Agent integration: Agent Eval Harness documentation. Lite v0.1.0 released; experimental material labelled.">
+<meta property="og:type" content="website"><link rel="canonical" href="https://jrzh0714.github.io/agent-eval-harness-lite/docs/04-agent-integration.html"><meta property="og:url" content="https://jrzh0714.github.io/agent-eval-harness-lite/docs/04-agent-integration.html"><meta property="og:image" content="https://jrzh0714.github.io/agent-eval-harness-lite/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem("aeh-theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2"/><path d="M9 17l4.5 4.5L23 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="23" r="2.2" fill="currentColor"/></svg>Agent Eval Harness</a>
+<nav class="main" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../playground.html">Playground</a><a href="../scenarios.html">Scenarios</a><a href="../docs/index.html" aria-current="page">Documentation</a><a href="../research.html">Research</a><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a></nav>
+<button class="theme-btn" type="button" aria-label="Toggle color theme"><span class="icon-sun" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.4 1.4M17.66 17.66l1.4 1.4M2 12h2M20 12h2M6.34 17.66l-1.4 1.4M19.07 4.93l-1.4 1.4"/></svg></span><span class="icon-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap doclayout"><aside class="sidebar"><nav aria-label="Documentation"><a href="index.html">Documentation home</a><a href="00-start-here.html">Start Here</a><a href="01-quickstart.html">5-minute quickstart</a><a href="02-architecture.html">Architecture</a><a href="03-case-catalogue.html">Case catalogue</a><a href="04-agent-integration.html" aria-current="page">Agent integration</a><a href="05-agentest-interoperability.html">agentest interoperability (experimental)</a><a href="06-fault-recovery-tutorial.html">Fault-recovery tutorial (experimental)</a><a href="07-ci-integration.html">CI integration</a><a href="08-example-reports.html">Example reports</a><a href="09-troubleshooting.html">Troubleshooting</a><a href="10-privacy-licensing.html">Privacy & licensing</a></nav></aside><article class="doc"><p class="kicker">Documentation</p><h1>Agent integration</h1><p><span class="badge released">Lite v0.1.0 · released</span></p><div class="status"><strong>Status:</strong> Lite v0.1.0 is the released free pack. Anything labelled <strong>0.2.0-rc / experimental</strong> here is unreleased and not available for download. Individual ($39 one-time, zero recurring) is not for sale yet; no checkout, no pre-order.</div>
+<h2 id="the-adapter-contract">The adapter contract</h2>
+<p>Lite grades your agent through one Python callable:</p>
+<pre><code class="language-python">def run_agent(prompt, policy_context):
     # call your agent here; return its final reply text
     return &quot;...&quot;</code></pre>
-<p>Experimental (not in v0.1.0): instrument tools through a registry so execution — not just reply text — is graded; a legacy string adapter yields response-only evidence and execution assertions fail with <code>missing execution evidence</code> rather than silently passing. Runnable synthetic example: <code>examples/basic_integration.py</code> on the Lite 0.2.0-rc branch (self-contained, tested in CI; see command log).</p>
-</div></main>
-<footer><div class="wrap">Agent Eval Harness — supplier and licensor Jiarui Zheng, New Jersey sole proprietor. Support: <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a>. <a href="../index.html">Back to product page</a>.</div></footer>
+<p>The runner passes each case&#x27;s prompt and policy context in, and your function returns only the final reply string. That string is what the deterministic checker grades. The v0.1.0 pack includes <code>examples/my_agent_echo.py</code> as a starting point: begin with the echo example, confirm the pipeline runs end to end, then replace the body with a call into your own agent or framework.</p>
+<h2 id="wrapping-your-agent">Wrapping your agent</h2>
+<p>Map the prompt and policy context onto whatever your framework expects — a system message, a context block, tool definitions — and return the final reply text, not intermediate reasoning or tool transcripts. Keep API keys in environment variables; never commit keys, and never put real customer data into cases or traces. If your agent is nondeterministic, expect borderline cases to flip between runs: that instability is itself a finding, and the threshold gate in <a href="07-ci-integration.html">CI integration</a> is how you decide how much of it you tolerate.</p>
+<p>A sensible first run mirrors the quickstart shape, swapping the stub for your adapter and keeping <code>--judge none</code> so the run stays offline and deterministic:</p>
+<pre><code class="language-bash">python -m eval run --dataset data/lite.jsonl --agent stub-mixed --judge none --output results/trace-mixed.jsonl --threshold 1.0</code></pre>
+<p>That stub-mixed command (3/10, exit 1) is your reference point: your own agent should be compared against the same dataset, threshold, and exit-code rule, not against a vibe.</p>
+<h2 id="what-response-only-grading-can-miss">What response-only grading can miss</h2>
+<p>The released adapter sees the reply, not the execution. A clean final response can still hide a tool call that leaked PII through its arguments, a retry that duplicated a side effect, or a completion claim that contradicts what actually happened. Response evaluation cannot see any of that, which is exactly the gap the experimental work explores. Until that work ships — no date is promised — treat a Lite pass as evidence about replies, and use your own logging to audit actions.</p>
+<h2 id="experimental-instrumented-integration-not-in-v0-1-0">Experimental instrumented integration (not in v0.1.0)</h2>
+<p>In the experimental prototype, tools are instrumented through a registry so execution, not just reply text, is graded: calls, arguments, results, and state before and after, with provenance. A legacy string adapter yields response-only evidence, and execution assertions then fail with <code>missing execution evidence</code> rather than silently passing — missing evidence fails explicitly by design. A runnable synthetic example, <code>examples/basic_integration.py</code>, exists on the Lite 0.2.0-rc branch; it is self-contained and tested in CI, but the branch is unreleased and not part of the v0.1.0 download. The <a href="06-fault-recovery-tutorial.html">fault-recovery tutorial</a> shows what this evidence makes gradeable.</p>
+<h2 id="hygiene-checklist">Hygiene checklist</h2>
+<ul><li>Keys in environment variables, never in code, cases, or traces.</li><li>Synthetic data in cases; no real PII, card numbers, or production records.</li><li>Traces reviewed before sharing — they contain agent outputs, and pattern redaction is best-effort, not DLP.</li><li>The optional judge stays off (<code>--judge none</code>) unless you deliberately opt in with your own key.</li></ul><div class="prevnext"><a href="03-case-catalogue.html">← Case catalogue</a><a href="05-agentest-interoperability.html">agentest interoperability (experimental) →</a></div></article><aside class="toc"><h2>On this page</h2><div><a href="#the-adapter-contract">The adapter contract</a></div><div><a href="#wrapping-your-agent">Wrapping your agent</a></div><div><a href="#what-response-only-grading-can-miss">What response-only grading can miss</a></div><div><a href="#experimental-instrumented-integration-not-in-v0-1-0">Experimental instrumented integration (not in v0.1.0)</a></div><div><a href="#hygiene-checklist">Hygiene checklist</a></div></aside></div></main>
+<footer class="site"><div class="wrap">
+<nav aria-label="Footer"><a href="../index.html">Home</a><a href="../playground.html">Playground</a><a href="../scenarios.html">Scenarios</a><a href="../docs/index.html">Documentation</a><a href="../research.html">Research</a><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a><a href="https://github.com/jrzh0714/agent-eval-harness-lite">GitHub</a><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion</a><a href="mailto:jiaruizheng0714@gmail.com">Support</a></nav>
+<p>Agent Eval Harness — supplier and licensor <strong>Jiarui Zheng</strong>, New Jersey sole proprietor; Agent Eval Harness is the product name. Support: <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a> (async email; target reply within 3 business days, not an SLA).</p>
+<p class="small">Lite v0.1.0 is free and released (code MIT, dataset CC BY 4.0). Individual v4 ($39 one-time) is planned and <strong>not for sale yet</strong> — no checkout, no pre-order, Polar production onboarding pending. Experimental capabilities are labelled and are not in Lite v0.1.0. No tracking, analytics, or hosted inference on this site.</p>
+</div></footer>
+<script src="../assets/js/site.js"></script>
 </body></html>
