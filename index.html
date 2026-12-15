@@ -40,9 +40,30 @@ label{font-weight:600}select{margin-left:8px;padding:8px;border-radius:8px;backg
 details{margin:10px 0}summary{cursor:pointer;font-weight:600}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* V2 acceptance: responsive fixes */
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure img{max-width:100%;height:auto}
+p,li,td,th{overflow-wrap:break-word}code{overflow-wrap:anywhere}
+nav.site{border-bottom:1px solid var(--line);padding:12px 0}
+nav.site .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+nav.site a{text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:48px;display:inline-flex;align-items:center}
+select{min-height:44px;max-width:100%}
+summary{min-height:44px;display:flex;align-items:center}
+.docgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+@media (max-width:480px){
+ header{padding:40px 0 28px}section{padding:32px 0}.wrap{padding:0 16px}
+ .controls{flex-direction:column}.controls label{display:flex;flex-direction:column;gap:6px}
+ select{margin-left:0;width:100%}.cta .btn{width:100%;justify-content:center}
+ h2{font-size:1.45rem}.demo{padding:14px}pre{font-size:.8rem}
+}
 </style>
 </head>
 <body>
+<nav class="site" aria-label="Site"><div class="wrap">
+<a href="#problem">Problem</a><a href="#demo-lite">Lite demo</a><a href="#demo-fault">Fault-recovery demo</a><a href="#quickstart">Quickstart</a><a href="docs/index.html">Documentation</a><a href="#beta">Beta testing</a><a href="#editions">Free vs paid</a><a href="#waitlist">Download &amp; waitlist</a>
+</div></nav>
 <main><div class="wrap">
 <header>
 <p class="eyebrow">Agent Eval Harness · Lite free · Individual $39 planned</p>
@@ -105,7 +126,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted)}
 <label>Strategy<select id="fault-strategy"></select></label>
 </div>
 <div id="fault-out" aria-live="polite"></div><noscript><p>Static summary: only atomic store-side dedup passes worlds A+B+C; blind/state-check/same-key retries fail C with 2 settled notices.</p></noscript>
-<p class="small">Why premature grading false-passes: in world C, blind retry, state-check + retry, and same-key retry look perfect at agent return (cancelled, 1 notice) — the settled environment shows 2 notices. Final-state-only grading misses it too when the duplicate is a notice, not a state change. Only atomic store-side deduplication passes A+B+C in this model; key reuse alone guarantees nothing.</p>
+<p class="small">Why premature grading false-passes: in world C, blind retry, state-check + retry, and same-key retry look perfect at agent return (cancelled, 1 notice) — the settled environment shows 2 notices. Community discussion: <a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face thread</a>. Final-state-only grading misses it too when the duplicate is a notice, not a state change. Only atomic store-side deduplication passes A+B+C in this model; key reuse alone guarantees nothing.</p>
 </div>
 </section>
 
@@ -164,6 +185,37 @@ python -m eval run --dataset data/lite.jsonl --agent stub-mixed --judge none --o
 <details><summary>Can I evaluate my own agent and cases?</summary><p>Yes — bring your own adapter and cases, unlimited, in the free edition.</p></details>
 <details><summary>When can I buy Individual?</summary><p>Not yet. Join the unpaid waitlist for one email if it becomes available — one email only, no newsletter.</p></details>
 <details><summary>Beta testing?</summary><p>Voluntary early-access testing of the experimental fault-recovery scenarios is opt-in only. Email <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a> or reply in the community thread. Testing interest is not a purchase commitment.</p></details>
+</section>
+
+
+<section id="documentation">
+<h2>Documentation</h2>
+<p class="lede">Visual guides, progressive disclosure: simple explanations first, technical detail after. Lite v0.1.0 is the released free pack; pages labelled experimental describe unreleased work, not available features.</p>
+<div class="docgrid">
+<div class="card"><h3><a href="docs/00-start-here.html">Start Here</a></h3></div>
+<div class="card"><h3><a href="docs/01-quickstart.html">5-minute quickstart</a></h3></div>
+<div class="card"><h3><a href="docs/02-architecture.html">Architecture</a></h3></div>
+<div class="card"><h3><a href="docs/03-case-catalogue.html">Case catalogue</a></h3></div>
+<div class="card"><h3><a href="docs/04-agent-integration.html">Agent integration</a></h3></div>
+<div class="card"><h3><a href="docs/05-agentest-interoperability.html">Agentest interoperability (experimental)</a></h3></div>
+<div class="card"><h3><a href="docs/06-fault-recovery-tutorial.html">Fault-recovery tutorial (experimental)</a></h3></div>
+<div class="card"><h3><a href="docs/07-ci-integration.html">CI integration</a></h3></div>
+<div class="card"><h3><a href="docs/08-example-reports.html">Example reports</a></h3></div>
+<div class="card"><h3><a href="docs/09-troubleshooting.html">Troubleshooting</a></h3></div>
+<div class="card"><h3><a href="docs/10-privacy-licensing.html">Privacy & licensing</a></h3></div>
+</div>
+<p><a href="docs/index.html">All documentation</a> · Technical discussion with the community: <a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face Show and Tell thread</a> — feedback on fault recovery, temporal grading, and reporting consistency that shaped the experimental work.</p>
+</section>
+
+<section id="beta">
+<h2>Beta testing — voluntary, experimental</h2>
+<p class="lede">Help validate the experimental reliability scenarios before any paid release. Testing is voluntary and opt-in; joining is not a purchase commitment and creates no obligation to buy.</p>
+<div class="grid">
+<div class="card"><h3>What testers do</h3><p>Run the free Lite kit and a synthetic fault-recovery demonstration (labelled experimental), optionally wire it into your own agent workflow, and report installation success, integration effort, and which capabilities you find most valuable. Synthetic data only — never send production data, credentials, or personal information.</p></div>
+<div class="card"><h3>What testers get</h3><p>Early access to synthetic demos and integration examples, a direct feedback channel, and an anonymized summary of findings. No payment, no licence to unreleased software, and no release date is promised.</p></div>
+<div class="card"><h3>How to opt in</h3><p>Email <a href="mailto:jiaruizheng0714@gmail.com?subject=Voluntary%20beta%20testing%20%E2%80%94%20Agent%20Eval%20Harness">jiaruizheng0714@gmail.com</a> with subject “Voluntary beta testing” and a sentence about your agent stack. You can withdraw at any time and ask for your notes to be deleted. Separately, the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9TroSyXdaJhA/viewform">unpaid waitlist</a> covers launch research and one availability email only — it is not beta enrollment and not a newsletter.</p></div>
+</div>
+<p class="small">Experimental capabilities are not part of Lite v0.1.0 and are not for sale. The Individual edition ($39 one-time) remains planned, with no checkout or pre-order.</p>
 </section>
 
 <section id="waitlist">
