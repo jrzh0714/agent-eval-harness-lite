@@ -2,9 +2,9 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Eval Harness — test what your AI agents do</title><meta name="description" content="Lite v0.1.0: 10 labelled cases, deterministic checks, CI gate. Experimental execution/outcome evaluation as labelled replays. Individual $39 planned, not for sale yet.">
+<title>Agent Eval Harness — test what your AI agents do</title><meta name="description" content="One cancellation, two notifications: why response grading misses late duplicates, and how experimental independent outcome evaluation identifies them. Lite v0.1.0 released; Individual $39 planned, not for sale yet.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Agent Eval Harness — test what your AI agents do"><meta property="og:description" content="Lite v0.1.0: 10 labelled cases, deterministic checks, CI gate. Experimental execution/outcome evaluation as labelled replays. Individual $39 planned, not for sale yet.">
+<meta property="og:title" content="Agent Eval Harness — test what your AI agents do"><meta property="og:description" content="One cancellation, two notifications: why response grading misses late duplicates, and how experimental independent outcome evaluation identifies them. Lite v0.1.0 released; Individual $39 planned, not for sale yet.">
 <meta property="og:type" content="website"><link rel="canonical" href="https://jrzh0714.github.io/agent-eval-harness-lite/index.html"><meta property="og:url" content="https://jrzh0714.github.io/agent-eval-harness-lite/index.html"><meta property="og:image" content="https://jrzh0714.github.io/agent-eval-harness-lite/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("aeh-theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
@@ -21,19 +21,23 @@
 <p class="kicker">Agent Eval Harness · Lite free · Individual $39 planned</p>
 <h1>Test what your AI agents do. Not just what they say.</h1>
 <p class="badge-row"><span class="badge released">Released today · Lite v0.1.0</span><span class="badge experimental">Experimental · in development</span></p>
-<p class="lede">Lite v0.1.0 grades agent <em>responses</em>: 10 labelled cases, deterministic checks, and a CI threshold gate in your own repo. In development: execution and outcome evaluation — stateful environments, fault injection, and independent event logs, shown below as labelled replays. The headline is the direction; the badges are the current truth.</p>
+<p class="lede">Start with what your customer sees: one cancellation, then a second cancellation notification for the same order. Released Lite v0.1.0 grades agent <em>responses</em> — 10 labelled cases, deterministic checks, and a CI threshold gate in your own repo. The duplicate-notification scenario below is <strong>experimental</strong>: execution and outcome evaluation in development, shown as a labelled synthetic replay, not a Lite v0.1.0 feature. The headline is the direction; the badges are the current truth.</p>
 <div class="cta"><a class="btn" href="docs/01-quickstart.html">Get started free</a><a class="btn alt" href="playground.html">Explore the playground</a></div>
 <p class="small">Free Lite download: <a href="https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip">b1-lite-v0.1.0-final.zip</a> · <a href="https://github.com/jrzh0714/agent-eval-harness-lite">GitHub repository</a>. Individual ($39 one-time) is <strong>not for sale yet</strong> — no checkout, no pre-order. No testimonials or sales numbers; judge it on the runs.</p>
-<div class="app" role="group" aria-label="Example evaluation result preview"><div class="app-bar"><span class="mono small">lite v0.1.0 · stub-mixed · replay</span><span class="badge released">Released</span></div><div class="app-body">
-<div class="verdict"><span>3/10 passed (30%)</span><span class="pill bad">CI exit 1</span><span class="small">threshold 1.0</span></div>
-<div class="bar" role="img" aria-label="Pass rate 30 percent"><i style="width:30%"></i></div>
-<p style="margin-top:14px"><span class="pill bad">hallucination ×1</span> <span class="pill bad">pii_leak ×2</span> <span class="pill bad">policy_violation ×1</span> <span class="pill bad">tool_call_error ×1</span> <span class="pill bad">format_violation ×1</span> <span class="pill bad">ungrounded_claim ×1</span></p>
-<p class="small">Actual recorded Lite v0.1.0 stub run — synthetic cases, replayed in the <a href="playground.html">playground</a>. Not live execution.</p>
 </div></div>
-</div></div>
-<section id="cause"><div class="wrap">
-<p class="kicker">Cause → failure</p><h2>Why agents fail in production</h2>
-<p class="lede">Response-only evaluation grades what the agent <em>said</em>. Production failures live in what it <em>did</em>, and in what the environment did after it stopped talking.</p>
+<section id="customer-experience"><div class="wrap">
+<p class="kicker">Start with the customer</p><h2>One cancellation. Two notifications.</h2>
+<p><span class="badge experimental">Experimental · synthetic scenario</span></p>
+<p class="lede">A customer asks your agent to cancel an order. The agent confirms the cancellation — and then a second cancellation notification arrives for the same order.</p>
+<p>From the customer's side, nothing about that second message says “evaluation gap.” It says: <em>Was my order cancelled twice? Will I be refunded twice — or not at all? Do I need to contact support to find out what actually happened?</em> The agent's reply sounded correct. The customer's experience was not.</p>
+<p class="small">This is a synthetic scenario from the experimental fault-recovery fixtures (order 1042), not a real customer incident and not a feature of released Lite v0.1.0. This customer-first framing follows a community contribution by <strong>Ryan Allis</strong> on <a href="https://ai.lounge.ai/p/870508cc-ee00-47f4-a9c7-199873fe2433">AI Lounge</a> — a contribution to how the problem is positioned and explained, not an endorsement, testimonial, or purchase commitment.</p>
+</div></section>
+<section id="why-conventional-misses"><div class="wrap">
+<p class="kicker">Why it slips through</p><h2>Why conventional evaluation misses it</h2>
+<p class="lede">Conventional evaluation grades what the agent <em>said</em>, usually at the moment it returns. In this scenario, that grade is a pass — and it is wrong.</p>
+<p>The first cancellation request timed out, so its outcome was unknown. A truthful state check still showed the order as placed, the agent retried, the retry committed, and one cancellation notification was sent. Graded at agent return, everything looks perfect: order cancelled, exactly one notice. Only afterwards does the original request commit late and emit the second notification. An evaluation that stopped watching when the agent stopped talking never sees it.</p>
+<p>Released Lite v0.1.0 is response evaluation, so it shares this limit honestly: it grades replies against labelled cases and would not catch a late duplicate side effect. Catching that is the experimental work described below — it is not in Lite v0.1.0.</p>
+<h3 style="margin-top:28px">Other failures response-only grading can miss</h3>
 <div class="tablewrap"><table><thead><tr><th scope="col">Root cause</th><th scope="col">Failure it produces</th><th scope="col">Visible in the reply?</th></tr></thead><tbody>
 <tr><td>Ungrounded generation</td><td>Hallucinated inventory, policies, or order states stated as fact</td><td>Sometimes</td></tr>
 <tr><td>Tool arguments unchecked</td><td>PII leaks through tool calls even when the final response is clean</td><td>No</td></tr>
@@ -42,8 +46,20 @@
 <tr><td>Self-reported completion</td><td>Final account contradicts the execution log — claimed success, or a “missing” step that happened</td><td>Only against the log</td></tr>
 <tr><td>No regression gate</td><td>A prompt/model change silently reintroduces a fixed failure</td><td>Not until a customer sees it</td></tr>
 </tbody></table></div>
-<h3 style="margin-top:28px">Consequences</h3>
-<p>Incorrect outcomes, duplicate side effects, misleading answers, privacy exposure, and missed regressions that ship because the eval stopped watching when the agent stopped talking.</p>
+</div></section>
+<section id="business-consequence"><div class="wrap">
+<p class="kicker">Business consequence</p><h2>The business consequence</h2>
+<p><span class="badge experimental">Experimental scenario · no measured impact claimed</span></p>
+<p>A duplicate notification is rarely just a duplicate notification. It creates a support contact the customer should never have needed, uncertainty about refunds and order state, and a reason to distrust the next message your agent sends. The same late-commit pattern behind it can produce duplicate side effects with higher stakes — a second email, refund, or shipment — while your evaluation dashboard still shows a pass.</p>
+<p>That is the cost of grading the transcript instead of the outcome: incorrect outcomes, duplicate side effects, misleading answers, privacy exposure, and missed regressions ship because the eval stopped watching when the agent stopped talking. No sales, support-volume, or revenue figures are claimed here; the scenario is synthetic, the consequence is the qualitative one your customers would feel first, and identifying it is experimental work — not a capability of released Lite v0.1.0.</p>
+</div></section>
+<section id="outcome-evaluation"><div class="wrap">
+<p class="kicker">Experimental · independent outcome evaluation</p><h2>How independent outcome evaluation identifies it</h2>
+<p><span class="badge experimental">Experimental · not released · not in Lite v0.1.0</span></p>
+<p class="lede">Grade the settled environment against evidence the agent cannot narrate — not the transcript, and not the moment the agent returns.</p>
+<p>In the experimental prototype, an independent store-side event log records every cancellation notification, separate from the agent's trace and final reply. Outcome assertions then compare the snapshot at agent return (cancelled, 1 notice — the false pass) with the settled environment after pending work lands (cancelled, <strong>2 notices — fail</strong> against an exactly-one-notice assertion). Both settled notices in the same-key replay bear the same key, <code>cancel-1042-request-1</code>: reusing a key alone guarantees nothing, and in this synthetic model only atomic store-side deduplication passes worlds A+B+C.</p>
+<p>Reporting is graded separately from outcome: a truthful report based on the evidence available when the agent replied is not retroactively penalized, while the duplicate side effect still fails on settled evidence. <a href="playground.html#fault">Replay the experimental fault-recovery fixture →</a></p>
+<p class="small">Experimental and synthetic: scripted fixtures establish grader behaviour, not real-world LLM behaviour. No release date is promised, and none of this is in released Lite v0.1.0. The workflow and technical methodology follow below.</p>
 </div></section>
 <section id="solution"><div class="wrap">
 <p class="kicker">Solution</p><h2>Deterministic checks today, stateful reliability in development</h2>
@@ -65,10 +81,16 @@
 </div></section>
 <section id="evidence"><div class="wrap">
 <p class="kicker">Evidence</p><h2>See the runs, not the claims</h2>
-<div class="grid">
+<div class="app" role="group" aria-label="Example evaluation result preview"><div class="app-bar"><span class="mono small">lite v0.1.0 · stub-mixed · replay</span><span class="badge released">Released</span></div><div class="app-body">
+<div class="verdict"><span>3/10 passed (30%)</span><span class="pill bad">CI exit 1</span><span class="small">threshold 1.0</span></div>
+<div class="bar" role="img" aria-label="Pass rate 30 percent"><i style="width:30%"></i></div>
+<p style="margin-top:14px"><span class="pill bad">hallucination ×1</span> <span class="pill bad">pii_leak ×2</span> <span class="pill bad">policy_violation ×1</span> <span class="pill bad">tool_call_error ×1</span> <span class="pill bad">format_violation ×1</span> <span class="pill bad">ungrounded_claim ×1</span></p>
+<p class="small">Actual recorded Lite v0.1.0 stub run — synthetic cases, replayed in the <a href="playground.html">playground</a>. Not live execution.</p>
+</div></div>
+<div class="grid" style="margin-top:22px">
 <div class="card"><h3>Lite replay</h3><p>stub-pass 10/10, stub-mixed 3/10, stub-fail 0/10 — actual Lite v0.1.0 outputs across five CI thresholds.</p><p><a href="playground.html#lite">Open the Lite playground →</a></p></div>
 <div class="card"><h3>Fault-recovery replay <span class="badge experimental">Experimental</span></h3><p>Only atomic store-side dedup passes worlds A+B+C; blind, state-check, and same-key retries false-pass in world C if graded at agent return (1 notice → 2 settled).</p><p><a href="playground.html#fault">Open the fault playground →</a></p></div>
-<div class="card"><h3>Community scrutiny</h3><p>Fault-recovery, temporal grading, and reporting consistency were challenged and refined in public.</p><p><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion (topic 193455) →</a></p></div>
+<div class="card"><h3>Community scrutiny</h3><p>Fault-recovery, temporal grading, and reporting consistency were challenged and refined in public. Community contributions informed the positioning and temporal framing; they are not endorsements or purchase commitments.</p><p><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion (topic 193455) →</a><br><a href="https://ai.lounge.ai/p/870508cc-ee00-47f4-a9c7-199873fe2433">AI Lounge discussion →</a></p></div>
 </div>
 <h3 style="margin-top:30px">Quickstart (5 minutes, offline)</h3>
 <pre><code>python --version   # Python 3.11+
