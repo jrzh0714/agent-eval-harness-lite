@@ -1,0 +1,92 @@
+# Canonical V3 frontend browser acceptance.
+#
+# PLACEMENT (see tests_ui/README.md): this file and tests_ui/ belong on the
+# default branch (main), NOT on gh-pages. GitHub Pages serves the gh-pages
+# branch root as the website, so tests_ui/ there would be publicly served
+# and every deploy would carry test code. Instead this workflow checks out
+# main (the tests) and, separately, the site ref under test (default:
+# gh-pages) into site-under-test/, then serves that directory locally.
+#
+# Zero recurring cost: public repo => standard GitHub-hosted runners are
+# free; no paid services, inference, or credentials are used.
+name: V3 frontend browser acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_ref:
+        description: "Site ref to test (branch, tag, or SHA)"
+        required: true
+        default: "gh-pages"
+        type: string
+  # Re-test the currently deployed site when the suite itself changes.
+  push:
+    branches: [main]
+    paths:
+      - "tests_ui/**"
+      - ".github/workflows/frontend.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tests_ui/**"
+      - ".github/workflows/frontend.yml"
+  # Weekly drift check against the deployed gh-pages site.
+  schedule:
+    - cron: "17 14 * * 1"  # Mondays 14:17 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out tests (main)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check out site under test
+        uses: actions/checkout@v4
+        with:
+          # workflow_dispatch input; for push/PR/schedule this is gh-pages,
+          # i.e. exactly what Pages is serving.
+          ref: ${{ inputs.site_ref || 'gh-pages' }}
+          path: site-under-test
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright (pinned)
+        run: python -m pip install playwright==1.56.0
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.56.0-chromium-${{ runner.os }}
+
+      - name: Install Chromium + system deps
+        run: python -m playwright install --with-deps chromium
+
+      - name: Browser acceptance (19 pages, 5 widths, light + dark)
+        env:
+          AEH_SITE_DIR: site-under-test
+          AEH_UI_EVIDENCE: ui-evidence
+        run: python tests_ui/browser_acceptance.py
+
+      - name: Upload screenshots / evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-browser-evidence
+          path: ui-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
