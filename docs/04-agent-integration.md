@@ -9,4 +9,4 @@ def run_agent(prompt, policy_context):
     return "..."
 ```
 
-Experimental (not in v0.1.0): instrument tools through a registry so execution — not just reply text — is graded; a legacy string adapter yields response-only evidence and execution assertions fail with `missing execution evidence` rather than silently passing. Runnable synthetic example: `free-pack-rc/examples/basic_integration.py` in this V2 staging tree (self-contained, tested; see command log).
+Experimental (not in v0.1.0): instrument tools through a registry so execution — not just reply text — is graded; a legacy string adapter yields response-only evidence and execution assertions fail with `missing execution evidence` rather than silently passing. Runnable synthetic example: `examples/basic_integration.py` on the Lite 0.2.0-rc branch (self-contained, tested in CI; see command log).
