@@ -74,6 +74,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted)}
 <section id="solution">
 <h2>The solution: deterministic checks today, stateful reliability in development</h2>
 <div class="flow" aria-label="Workflow"><span>Scenario</span><b>→</b><span>Agent execution</span><b>→</b><span>Evidence collection</span><b>→</b><span>Assertions</span><b>→</b><span>Report</span><b>→</b><span>CI threshold</span></div>
+<figure style="margin:16px 0"><img src="architecture.svg" alt="Lite v0.1.0 architecture: 10-case dataset feeds the runner and agent adapter, then the deterministic checker, local JSONL trace, and threshold gate with exit 0 or 1" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px"><figcaption class="small">Lite v0.1.0 architecture: dataset → runner → agent adapter → deterministic checker → local trace → CI threshold gate. Experimental stateful capabilities are labelled as such below and are not in v0.1.0.</figcaption></figure>
 <div class="grid">
 <div class="card"><h3>Execution evidence</h3><p>Observed tool calls, arguments, results, and state before/after — with provenance. Missing evidence is designed to fail explicitly, not silently pass. (Experimental.)</p></div>
 <div class="card"><h3>Independent outcome assertions</h3><p>Grade the environment, not the transcript: intended state, exactly-one notice, unrelated records unchanged, no unauthorized effects — checked against a store-side event log separate from the agent trace.</p></div>
