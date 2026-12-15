@@ -93,6 +93,7 @@
 <div class="card"><h3>Community scrutiny</h3><p>Fault-recovery, temporal grading, and reporting consistency were challenged and refined in public. Community contributions informed the positioning and temporal framing; they are not endorsements or purchase commitments.</p><p><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion (topic 193455) →</a><br><a href="https://ai.lounge.ai/p/870508cc-ee00-47f4-a9c7-199873fe2433">AI Lounge discussion →</a></p></div>
 </div>
 <h3 style="margin-top:30px">Quickstart (5 minutes, offline)</h3>
+<p><a href="https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip">Download b1-lite-v0.1.0-final.zip</a>, extract it, and open a terminal in the extracted <code>agent-eval-harness</code> folder (on macOS/Linux use <code>python3</code> if <code>python</code> is unavailable; on Windows use <code>py -3.11</code>). Full steps and SHA-256 verification: <a href="docs/01-quickstart.html">5-minute quickstart</a>.</p>
 <pre><code>python --version   # Python 3.11+
 python -m eval run --dataset data/lite.jsonl --agent stub-pass --judge none --output results/trace.jsonl
 # Expected: 10/10 pass, exit 0
@@ -105,18 +106,18 @@ python -m eval run --dataset data/lite.jsonl --agent stub-mixed --judge none --o
 <p class="kicker">Free vs paid</p><h2>Free is genuinely useful, not crippled</h2>
 <div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">Lite (free, v0.1.0)</th><th scope="col">Individual ($39 one-time, planned)</th></tr></thead><tbody>
 <tr><td>Runner, CLI, CI threshold gate</td><td>Full</td><td>Same runner</td></tr>
-<tr><td>Cases</td><td>10 labelled + bring your own, unlimited</td><td>Larger curated library (100 cases)</td></tr>
-<tr><td>Fault recovery</td><td>Representative demo replay</td><td>Expanded reliability scenarios</td></tr>
-<tr><td>Reporting</td><td>Per-case results, classifications, pass rate</td><td>Detailed reporting + regression fixtures</td></tr>
+<tr><td>Cases</td><td>10 labelled + bring your own, unlimited</td><td>100 labelled (50 bookstore / 50 travel)</td></tr>
+<tr><td>Judge rubric families (advisory only)</td><td>1 (Faithfulness)</td><td>10 families</td></tr>
+<tr><td>Reporting</td><td>Per-case results, classifications, pass rate</td><td>Cost + failure reporting by severity/domain/kind, regression fixtures</td></tr>
 </tbody></table></div>
-<p class="small">Paid sells curation and coverage, not unlocks. No subscription, no hosted inference, no licence server or mandatory telemetry. <a href="pricing.html">Pricing and draft terms</a>.</p>
+<p class="small">Paid sells curation and coverage, not unlocks. No subscription, no hosted inference, no licence server or mandatory telemetry. The experimental fault-recovery/outcome work is in <strong>neither</strong> edition — it is shown only as labelled replays and recruited for separately as voluntary beta testing. <a href="pricing.html">Pricing and draft terms</a>.</p>
 <div class="cta"><a class="btn" href="https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip">Download free Lite v0.1.0</a><a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9TroSyXdaJhA/viewform">Join the unpaid waitlist</a></div>
 <p class="small">Waitlist consent covers launch research and <strong>one</strong> availability email only — no newsletter. Lite v0.1.0 SHA-256 <code>e9c28cf0f922181311f6a86bf9086972d380744c75777714f14ba36e8dc113bd</code>; dataset SHA-256 <code>b894c3c9c4a35779842a6e3732a6321740a7c5b6640bf87dde72f681062a4218</code>.</p>
 </div></section>
 <section id="beta"><div class="wrap">
 <p class="kicker">Beta testing · voluntary, experimental</p><h2>Help validate the reliability scenarios</h2>
 <p class="lede">Opt-in only; joining is not a purchase commitment and creates no obligation to buy. Synthetic data only — never send production data, credentials, or personal information.</p>
-<div class="cta"><a class="btn" href="mailto:jiaruizheng0714@gmail.com?subject=Voluntary%20beta%20testing%20%E2%80%94%20Agent%20Eval%20Harness">Opt in by email</a><a class="btn alt" href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Discuss on Hugging Face</a></div>
+<div class="cta"><a class="btn" href="mailto:jiaruizheng0714@gmail.com?subject=Voluntary%20beta%20testing%20%E2%80%94%20Agent%20Eval%20Harness&body=Agent%20stack%20(general%20terms%20only)%3A%0AWhat%20I%20want%20to%20test%3A%0AI%20understand%20this%20is%20voluntary%2C%20experimental%2C%20and%20synthetic-data%20only%20%E2%80%94%20no%20production%20data%2C%20credentials%2C%20or%20personal%20information.%0A">Opt in by email</a><a class="btn alt" href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Discuss on Hugging Face</a></div>
 <p class="small">Email <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a> with subject “Voluntary beta testing” and a sentence about your agent stack. Withdraw any time; ask for your notes to be deleted. The waitlist is separate and is not beta enrollment.</p>
 <h3>Honest limits</h3><ul>
 <li>Deterministic checks catch known wordings only — a novel paraphrase can evade them.</li>
