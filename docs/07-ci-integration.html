@@ -21,19 +21,28 @@
 <p>Lite&#x27;s CI gate is deliberately simple: if the pass rate is at or above <code>--threshold</code>, the run exits 0; below it, the run exits 1. Your pipeline needs nothing more than to treat a non-zero exit as a failed step. There is no baseline regression comparison in v0.1.0 — no stored previous run, no diffing — so the threshold you choose is the entire policy. Choose it as a statement about how much failure you are willing to ship, and revisit it when the case set grows.</p>
 <p>The stub agents make the arithmetic concrete. Stub-pass (10/10) exits 0 at every threshold up to 1.0. Stub-mixed (3/10) exits 0 at thresholds 0 and 0.3, and 1 at 0.5, 0.8, and 1.0. Stub-fail (0/10) exits 0 only at threshold 0. A threshold of 0 therefore gates nothing; it is useful only for a report-only run while you are still wiring things up.</p>
 <h2 id="example-workflow">Example workflow</h2>
-<p>Lite v0.1.0 ships a threshold CI example; adapt the paths and agent to your repo:</p>
-<pre><code class="language-yaml"># .github/workflows/eval.yml (v0.1.0 ships a threshold CI example)
-steps:
-  - uses: actions/checkout@v4
-  - uses: actions/setup-python@v5
-    with: {python-version: &#x27;3.11&#x27;}
-  - run: python -m eval run --dataset data/lite.jsonl --agent stub-pass --judge none --output results/trace.jsonl --threshold 1.0</code></pre>
+<p>Lite v0.1.0 ships a threshold CI example. The complete workflow below assumes the Lite files (<code>eval/</code>, <code>data/</code>) are at your repo root — copy them in from the ZIP or checkout, then adapt the agent and threshold:</p>
+<pre><code class="language-yaml"># .github/workflows/eval.yml
+name: eval
+on: [push, pull_request]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: &#x27;3.11&#x27;}
+      - run: python -m eval run --dataset data/lite.jsonl --agent stub-pass --judge none --output results/trace.jsonl --threshold 1.0</code></pre>
 <p>Keeping <code>--judge none</code> in CI keeps the job offline, deterministic, and free of inference charges and key management. The judge is advisory and never changes pass or fail, so it has no place in a gate; run it separately, if at all, as a reporting step with your own key.</p>
 <h2 id="platform-coverage">Platform coverage</h2>
 <p>The v0.1.0 hosted CI run (48334446002) passed 11 jobs across Ubuntu, Windows, and macOS with Python 3.11, 3.12, and 3.13, per the release README. Lite is standard-library-only Python, so the same command is expected to behave identically on your runner; the exit code is the contract.</p>
 <h2 id="operating-the-gate-honestly">Operating the gate honestly</h2>
 <p>Do not lower the threshold to make a failing agent green; fix the agent, or add the failing behaviour as a case and accept the red build until it is fixed. A prompt or model change that silently reintroduces a fixed failure is exactly what the gate exists to catch, and it only catches it if the threshold stays put. When a run fails, the trace and the failure classifications tell you which cases broke and how; the <a href="08-example-reports.html">example reports</a> page shows how to read that output.</p>
-<p>Review traces before uploading them as build artifacts — they contain agent outputs. Pattern redaction is best-effort, not DLP, so a trace from a run against real data deserves the same handling as the data itself. Prefer synthetic cases in CI, keep retention short, and never commit API keys alongside the workflow.</p><div class="prevnext"><a href="06-fault-recovery-tutorial.html">← Fault-recovery tutorial (experimental)</a><a href="08-example-reports.html">Example reports →</a></div></article><aside class="toc"><h2>On this page</h2><div><a href="#the-gate-is-the-threshold">The gate is the threshold</a></div><div><a href="#example-workflow">Example workflow</a></div><div><a href="#platform-coverage">Platform coverage</a></div><div><a href="#operating-the-gate-honestly">Operating the gate honestly</a></div></aside></div></main>
+<p>Review traces before uploading them as build artifacts — they contain agent outputs. Pattern redaction is best-effort, not DLP, so a trace from a run against real data deserves the same handling as the data itself. Prefer synthetic cases in CI, keep retention short, and never commit API keys alongside the workflow.</p><div class="prevnext"><a href="06-fault-recovery-tutorial.html">← Fault-recovery tutorial (experimental)</a><a href="08-example-reports.html">Example reports →</a></div></article><aside class="toc"><h2>On this page</h2><div><a href="#the-gate-is-the-threshold">The gate is the threshold</a></div><div><a href="#example-workflow">Example workflow</a></div><div><a href="#platform-coverage">Platform coverage</a></div><div><a href="#operating-the-gate-honestly">Operating the gate honestly</a></div></aside></div><section id="next-steps"><div class="wrap">
+<p class="kicker">Next step</p><h2>Run Lite free, then decide</h2>
+<div class="cta"><a class="btn" href="https://github.com/jrzh0714/agent-eval-harness-lite/releases/download/v0.1.0/b1-lite-v0.1.0-final.zip">Download free Lite v0.1.0</a><a class="btn alt" href="01-quickstart.html">5-minute quickstart</a><a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9TroSyXdaJhA/viewform">Join the unpaid waitlist</a><a class="btn alt" href="mailto:jiaruizheng0714@gmail.com?subject=Voluntary%20beta%20testing%20%E2%80%94%20Agent%20Eval%20Harness&body=Agent%20stack%20(general%20terms%20only)%3A%0AWhat%20I%20want%20to%20test%3A%0AI%20understand%20this%20is%20voluntary%2C%20experimental%2C%20and%20synthetic-data%20only%20%E2%80%94%20no%20production%20data%2C%20credentials%2C%20or%20personal%20information.%0A">Opt in to voluntary beta testing</a></div>
+<p class="small">Individual ($39 one-time) is planned and <strong>not for sale yet</strong> — no checkout, no pre-order. Waitlist consent covers launch research and <strong>one</strong> availability email only — no newsletter. Beta testing is a separate, voluntary, experimental opt-in (synthetic data only) and is not waitlist enrollment or a purchase commitment.</p>
+</div></section></main>
 <footer class="site"><div class="wrap">
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../playground.html">Playground</a><a href="../scenarios.html">Scenarios</a><a href="../docs/index.html">Documentation</a><a href="../research.html">Research</a><a href="../pricing.html">Pricing</a><a href="../changelog.html">Changelog</a><a href="https://github.com/jrzh0714/agent-eval-harness-lite">GitHub</a><a href="https://discuss.huggingface.co/t/agent-eval-harness-lite-free-10-case-deterministic-first-llm-agent-eval-kit/193455">Hugging Face discussion</a><a href="mailto:jiaruizheng0714@gmail.com">Support</a></nav>
 <p>Agent Eval Harness — supplier and licensor <strong>Jiarui Zheng</strong>, New Jersey sole proprietor; Agent Eval Harness is the product name. Support: <a href="mailto:jiaruizheng0714@gmail.com">jiaruizheng0714@gmail.com</a> (async email; target reply within 3 business days, not an SLA).</p>
