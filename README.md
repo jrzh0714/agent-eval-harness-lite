@@ -29,31 +29,6 @@ payment taken. There is an unpaid waitlist; see the [landing page](https://jrzh0
 > Windows and Linux. macOS was not covered by that acceptance.
 > Hosted GitHub Actions run 48334446002 passed all 11 jobs, including macOS, Windows and Linux across Python 3.11, 3.12 and 3.13.
 
-## Try the interactive demos
-
-The [product website](https://jrzh0714.github.io/agent-eval-harness-lite/)
-has two labelled browser replays (no backend, no inference):
-
-1. **Lite reference-agent evaluation** — pick stub-pass / stub-mixed /
-   stub-fail and a CI threshold; per-case results, failure
-   classifications and exit codes are the recorded Lite v0.1.0 outputs.
-2. **Asynchronous cancellation recovery (experimental)** — a synthetic
-   timeout in three hidden worlds (committed / never arrived / pending
-   and commits late) across five recovery strategies. Only atomic
-   store-side deduplication passes all three worlds in this model;
-   blind, state-check and same-key retries can look correct when the
-   agent returns and still duplicate a notice once the environment
-   settles. This is a simulation of scripted fixtures, not part of
-   Lite v0.1.0, and no release date is promised.
-
-Free vs paid: Lite is the free, genuinely useful edition (runner, 10
-cases, bring your own agent). Individual ($39 one-time, planned, not
-for sale yet) is planned to differentiate on larger curated scenario
-libraries, expanded fault/recovery coverage, reusable business-outcome
-assertions, advanced integration examples, detailed reporting and
-included updates. No subscription, no hosted inference, no mandatory
-external service.
-
 ## What Lite proves in 5 minutes
 
 You run 10 cases against stub agents. `stub-pass` passes 10/10.
@@ -145,11 +120,11 @@ https://docs.google.com/forms/d/e/1FAIpQLSeOrFm4b2UjTqBsWXj2GiW7xPFxUnIi7gO4Ov9T
 
 **Use:** one named developer. Perpetual use of the purchased version — no expiry, no licence server, no mandatory telemetry. 12 months of included updates from purchase; security and critical patches are free for the life of the edition, even after the 12-month window. Out-of-window upgrades are 50% of the current list price. The licence key issued with purchase is proof of purchase and the credential presented to support to claim update access; it does not unlock or gate the runner. No redistribution, resale or sharing of the dataset or runner. Governed by New York law, subject to counsel confirmation.
 
-**Refunds:** 14-day refund window from purchase, subject to applicable law and merchant requirements. Refunds are issued through Polar as merchant of record; Polar may also refund a purchase itself up to 60 days after purchase, which is Polar's decision, not the seller's. Approved refunds are processed within 5 business days; allow up to 10 business days for the refund to appear, depending on the buyer's bank.
+**Refunds:** within 14 days of purchase, a full refund if the download is defective or corrupt and support cannot fix it within 3 business days, if the product is materially not as described, or for a duplicate purchase. A downloaded, working product is not refundable for change of mind once downloaded and verified against its checksum. Subject to applicable law and merchant requirements. Refunds are issued through Polar as merchant of record; Polar may also refund a purchase itself up to 60 days after purchase, which is Polar's decision, not the seller's. Approved refunds are processed within 5 business days; allow up to 10 business days for the refund to appear, depending on the buyer's bank.
 
 **Honest limits:** deterministic checks catch known wordings only — a novel paraphrase of a failure can evade them. The LLM judge has not been validated against this dataset (the external judge test has not been run) and its scores are advisory only. Hosted CI for the Individual edition passes on Ubuntu, Windows, and macOS × Python 3.11/3.12/3.13. Passing the 100 cases does not prove an agent is safe or correct on real customer traffic, and this is not a security certification.
 
-These terms apply only to the planned paid Individual edition and do not change the free Lite edition's licences (MIT for code, CC BY 4.0 for the dataset). Polar production onboarding is pending approval; no checkout is available yet. These terms are draft and subject to change before launch.
+These terms apply only to the planned paid Individual edition and do not change the free Lite edition's licences (MIT for code, CC BY 4.0 for the dataset). Polar production is configured privately; no checkout is offered yet. Experimental fault/outcome/recovery research is not included in the frozen Individual edition. These terms are subject to change before launch.
 
 **Support:** async email only — jiaruizheng0714@gmail.com. I aim to reply within 3 business days; that is a target, not a contractual SLA. Support covers installation, running the kit and interpreting results — not debugging your agent or writing your prompts.
 
