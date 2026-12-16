@@ -76,7 +76,7 @@ jobs:
       - name: Install Chromium + system deps
         run: python -m playwright install --with-deps chromium
 
-      - name: Browser acceptance (19 pages, 5 widths, light + dark)
+      - name: Browser acceptance (20 pages, 5 widths, light + dark)
         env:
           AEH_SITE_DIR: site-under-test
           AEH_UI_EVIDENCE: ui-evidence
