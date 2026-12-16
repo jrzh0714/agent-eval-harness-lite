@@ -1,6 +1,6 @@
 # Browser acceptance — placement recommendation
 
-**Canonical site:** the deployed 19-page V3 build (owner decision,
+**Canonical site:** the deployed 20-page V3 build (owner decision,
 Dec 15 2026). PR #2's smaller site must not merge over `gh-pages`; only its
 Playwright suite + workflow were ported, adapted to the canonical
 structure (`assets/`, playground tabs + `#fault` deep link, canonical
@@ -47,7 +47,7 @@ So gating is explicit instead of automatic:
    `gh-pages`, so suite changes are validated against the real site.
 3. A weekly schedule re-checks deployed `gh-pages` for drift.
 
-That keeps the served tree exactly the 19-page canonical site, keeps the
+That keeps the served tree exactly the 20-page canonical site, keeps the
 suite versioned with the repo's normal review flow, and costs nothing:
 the repo is public, so standard GitHub-hosted runners are free
 (Playwright/Chromium install is a free download; screenshots are kept

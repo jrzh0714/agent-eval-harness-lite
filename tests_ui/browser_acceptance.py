@@ -1,6 +1,6 @@
-"""Canonical V3 (19-page) browser acceptance — ported from PR #2's suite.
+"""Canonical V3 (20-page) browser acceptance — ported from PR #2's suite.
 
-The deployed 19-page V3 site is canonical (owner decision, Dec 15 2026);
+The deployed 20-page V3 site is canonical (owner decision, Dec 15 2026);
 PR #2's smaller site must not merge over gh-pages. This suite therefore
 targets the canonical structure: assets/css|js|fonts, playground tabs with
 #lite/#fault deep links, docs sidebar/TOC, and canonical verdict text
@@ -67,14 +67,14 @@ def find_site() -> Path:
 
 SITE = find_site()
 
-# Canonical deploy allowlist: exactly the 19-page V3 tree. The only
+# Canonical deploy allowlist: exactly the 20-page V3 tree. The only
 # tolerated extras are the Pages conventions .nojekyll and CNAME (neither
 # is in the canonical deploy set today; allowing them avoids a false
 # failure if Pages configuration ever adds one). .git is checkout
 # metadata, not served content, and is ignored.
 EXPECTED_FILES = {
     "404.html", "architecture.svg", "changelog.html", "index.html",
-    "playground.html", "pricing.html", "research.html", "scenarios.html",
+    "playground.html", "pricing.html", "privacy.html", "research.html", "scenarios.html",
     "assets/css/site.css", "assets/diagrams/fault.svg",
     "assets/diagrams/workflow.svg", "assets/favicon.svg",
     "assets/fonts/Geist-OFL.txt", "assets/fonts/Inter-OFL.txt",
@@ -109,13 +109,13 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 ROUTES = [
     "index.html", "playground.html", "scenarios.html", "research.html",
-    "pricing.html", "changelog.html", "404.html", "docs/index.html",
+    "pricing.html", "privacy.html", "changelog.html", "404.html", "docs/index.html",
 ] + [f"docs/{n}.html" for n in (
     "00-start-here", "01-quickstart", "02-architecture", "03-case-catalogue",
     "04-agent-integration", "05-agentest-interoperability",
     "06-fault-recovery-tutorial", "07-ci-integration", "08-example-reports",
     "09-troubleshooting", "10-privacy-licensing")]
-assert len(ROUTES) == 19, ROUTES
+assert len(ROUTES) == 20, ROUTES
 for r in ROUTES:
     assert (SITE / r).is_file(), f"missing route file {r} under {SITE}"
 
@@ -399,7 +399,7 @@ assert not subresource_bad, \
 assert {"stylesheet", "script", "font"} <= subresource_seen, \
     f"expected css/js/font subresources to load, saw {subresource_seen}"
 shots = sorted(OUT.glob("*.png"))
-print(f"Browser acceptance passed: 19 routes x {len(WIDTHS)} widths x 2 themes, "
+print(f"Browser acceptance passed: 20 routes x {len(WIDTHS)} widths x 2 themes, "
       f"30 demo selections/theme, tabs/deep-links/arrow-keys, theme "
       f"persistence, docs sidebar/TOC/copy, pricing/beta/waitlist, "
       f"375px nav/sidebar fully visible, deployed-tree allowlist, "
